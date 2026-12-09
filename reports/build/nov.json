@@ -1,0 +1,32 @@
+{
+  "month": "November 2026",
+  "asOf": "as of December 9th, 2026",
+  "linkedin": [
+    ["Followers Gained", "Pending", "+232", null],
+    ["Total Impressions", "451,434", "268,055", "up"],
+    ["Avg. Engagement Rate", "2.60%", "2.02%", "up"]
+  ],
+  "x": [
+    ["Followers Gained", "+14", "−2", "up"],
+    ["Total Impressions", "74,714", "73,463", "up"],
+    ["Avg. Engagement Rate", "0.55%", "0.58%", "down"]
+  ],
+  "brief": [
+    "LinkedIn generated 451,434 impressions in November, up 68% from October's 268,055, and engagement rate rose to 2.60% from 2.02%. Organic impressions more than doubled to 240,892, so sponsored delivery fell to 47% of the total from 65%. Part of the lift came from October's Ireland/Euro Area video, which drew most of its reach in early November.",
+    "Two image posts made up 74% of post impressions: Sub-Saharan Africa growth led by Ethiopia (51,539) and Japan's slide in the G20 GDP-per-capita ranking (48,215), posted Nov 30 and still growing. The six-post \"Top Economists to Follow in 2027\" series drove 2,796 clicks at 10–13% engagement rates, and the Trump midterms carousel had the month's highest engagement rate at 34.4%.",
+    "X: 318 auto-published posts and 74,714 impressions, up 2%. Engagement rate eased to 0.55% from 0.58%, and replies made up 324 of 412 engagements. Net followers rose by 14 (26 new, 12 unfollows). Weekend impressions stayed near zero."
+  ],
+  "topPosts": [
+    ["Sub-Saharan Africa Growth / Ethiopia", "7528435978664038401", "Image", "51,539", "2.2%"],
+    ["Japan & G20 GDP per Capita", "7533144876096602112", "Image", "48,215", "1.9%"],
+    ["Top Economists to Follow: LatAm", "7531314394127900672", "Video", "6,165", "13.4%"]
+  ],
+  "mix": [
+    ["Total Posts Published", "17"],
+    ["Articles / Long-form", "3"],
+    ["Carousels / Documents", "1"],
+    ["Images", "5"],
+    ["Video", "8"],
+    ["Text-only / Polls", "0"]
+  ]
+}
