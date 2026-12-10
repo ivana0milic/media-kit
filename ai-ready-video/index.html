@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AI Ready demo, revised</title>
+<style>
+:root{--navy:#13234b;--navy2:#0b1733;--blue:#45aae6;--orange:#e8792b;--bg:#eef2f8;--ink:#13234b;--mut:#6b7794;--line:#d9deea}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000;font-family:Inter,'Segoe UI',Arial,sans-serif;color:var(--ink)}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;opacity:0}
+.abs{position:absolute}
+.light{background:linear-gradient(160deg,#f5f8fc,#e6ecf5)}
+.dark{background:linear-gradient(150deg,#16306a 0%,#0e1f47 55%,#0a1630 100%);color:#fff}
+/* logo & wordmark */
+.mark{position:absolute;left:70px;top:58px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:30px;z-index:20}
+.mark i{display:block;width:34px;height:12px;position:relative}
+.mark i:before{content:"";position:absolute;left:0;top:50%;width:100%;height:2px;background:currentColor;transform:translateY(-50%);opacity:.7}
+.mark i:after{content:"";position:absolute;left:8px;top:1px;width:10px;height:10px;border-radius:50%;background:var(--orange)}
+.fe{position:absolute;left:70px;bottom:52px;font-size:34px;letter-spacing:-1.5px;z-index:20}
+.fe b{font-weight:800}.fe span{font-weight:300}
+.ph{background:rgba(232,121,43,.12);border-radius:5px;padding:0 5px;font-weight:700;white-space:nowrap}
+.dark .ph{background:rgba(255,255,255,.14)}
+/* title scene */
+.kicker{font-size:20px;font-weight:700;letter-spacing:2.5px;color:var(--orange);text-transform:uppercase}
+h1{font-weight:800;letter-spacing:-2px;line-height:1.04}
+.blue{color:var(--blue)}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border-radius:40px;font-weight:600;font-size:24px;border:1.5px solid rgba(255,255,255,.35)}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--orange);display:block}
+/* progress & caption */
+#prog{position:absolute;left:70px;right:70px;bottom:20px;height:3px;background:rgba(120,135,170,.25);z-index:30}
+#progf{height:100%;width:0;background:var(--orange)}
+#cap{position:absolute;left:50%;bottom:122px;transform:translateX(-50%);background:#fff;border:1.5px solid var(--line);border-radius:60px;padding:16px 34px;font-size:28px;font-weight:600;box-shadow:0 10px 30px rgba(19,35,75,.12);white-space:nowrap;z-index:40;opacity:0}
+#cap b{color:var(--orange)}
+#steps{position:absolute;right:70px;top:54px;display:flex;gap:10px;z-index:40;opacity:0}
+#steps div{font-size:20px;font-weight:700;padding:9px 22px;border-radius:30px;border:1.5px solid var(--line);color:var(--mut);background:#fff;transition:none}
+#steps div.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#illus{position:absolute;right:70px;bottom:36px;font-size:16px;color:var(--mut);z-index:40}
+.dark-illus{color:rgba(255,255,255,.5)!important}
+/* window */
+.win{position:absolute;left:170px;top:120px;width:1580px;height:770px;border-radius:18px;background:#fff;box-shadow:0 40px 90px rgba(19,35,75,.28),0 0 0 1px rgba(19,35,75,.08);overflow:hidden;display:flex;flex-direction:column}
+.chrome{height:50px;background:#e9ebf0;display:flex;align-items:center;padding:0 18px;gap:12px;flex:none;border-bottom:1px solid #d6d9e0}
+.chrome .d{width:13px;height:13px;border-radius:50%;background:#c9ccd4}
+.chrome .url{margin-left:24px;flex:1;max-width:620px;height:30px;border-radius:15px;background:#fff;font-size:15px;color:#667;display:flex;align-items:center;padding:0 16px}
+.chrome .tag{margin-left:auto;font-size:15px;font-weight:700;color:#fff;background:var(--navy);padding:5px 14px;border-radius:14px}
+.body{flex:1;display:flex;min-height:0}
+.side{width:235px;flex:none;padding:22px 16px;font-size:18px;display:flex;flex-direction:column;gap:6px}
+.side div{padding:10px 14px;border-radius:9px}
+.side .sel{font-weight:600}
+.side .sec{font-size:13px;letter-spacing:1px;text-transform:uppercase;padding-top:22px;opacity:.55}
+.side .rec{opacity:.55;font-size:16px}
+.claude{background:#f6f2ea;font-family:Inter,sans-serif}
+.claude .side{background:#efe9dd}.claude .side .sel{background:#e3dac8}
+.claude .serif{font-family:Georgia,'Times New Roman',serif}
+.chatgpt .side{background:#f4f4f5}.chatgpt .side .sel{background:#e4e4e7}
+.chatgpt{background:#fff}
+.main{flex:1;position:relative;min-width:0}
+/* cards */
+.card{background:#fff;border:1.5px solid var(--line);border-radius:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:30px;padding:6px 14px;font-size:16px;background:#fff}
+.dotg{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2ba35b}
+table{border-collapse:collapse;width:100%}
+th{font-size:15px;color:var(--mut);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1.5px solid var(--line)}
+td{font-size:19px;padding:10px 12px;border-bottom:1px solid #edf0f6;font-weight:600}
+td:first-child{font-weight:600}
+.cursor{position:absolute;width:30px;height:30px;z-index:100;opacity:0;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));left:0;top:0}
+.ripple{position:absolute;width:40px;height:40px;border-radius:50%;border:3px solid var(--orange);z-index:99;opacity:0;margin:-20px 0 0 -20px}
+.step{display:flex;gap:12px;align-items:center;font-size:18px;padding:7px 0}
+.step .c{width:22px;height:22px;border-radius:50%;border:2px solid #c3cadb;flex:none;position:relative}
+.step.done .c{background:var(--navy);border-color:var(--navy)}
+.step.done .c:after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.step.act .c{border-color:var(--orange);border-top-color:transparent}
+</style></head>
+<body><div id="stage">
+
+<!-- persistent chrome -->
+<div class="mark" id="mark"><i></i>AI Ready</div>
+<div class="fe" id="fe"><b>FOCUS</b><span>ECONOMICS</span></div>
+<div id="steps"><div id="s1">1 Connect</div><div id="s2">2 Ask</div><div id="s3">3 Rerun</div></div>
+<div id="cap"></div>
+<div id="illus">Illustrative demo · figures are placeholders</div>
+<div id="prog"><div id="progf"></div></div>
+<div class="cursor" id="cur"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+<div class="ripple" id="rip"></div>
+
+<!-- S1 title 0-4 -->
+<div class="scene dark" id="S1">
+  <div class="abs" style="left:70px;top:230px;width:1000px">
+    <div class="kicker" id="s1k" style="color:#f09a56">Product demo</div>
+    <h1 id="s1h" style="font-size:88px;margin-top:22px">Your AI, now with the <span class="blue">forecasts of 1,200+ economists.</span></h1>
+    <div id="s1s" style="font-size:30px;line-height:1.4;margin-top:34px;max-width:880px;color:rgba(255,255,255,.86)">The FocusEconomics MCP server connects Claude and ChatGPT to the <b>Consensus Forecast</b>, the combined view of 1,200+ economists across 198 economies.</div>
+    <div id="s1c" style="margin-top:40px;display:flex;gap:16px;align-items:center"><span style="font-size:22px;color:rgba(255,255,255,.7)">Works with</span><span class="chip"><i></i>Claude</span><span class="chip"><i></i>ChatGPT</span></div>
+  </div>
+  <div class="abs" id="s1d" style="left:1130px;top:300px;width:720px"></div>
+</div>
+
+<!-- S2 problem 4-9.5 -->
+<div class="scene light" id="S2">
+  <h1 id="s2h" class="abs" style="left:70px;top:150px;font-size:70px;width:1500px">Stop guessing where your <span style="color:var(--orange)">AI's numbers</span> come from.</h1>
+  <div class="abs card" id="s2a" style="left:70px;top:390px;width:820px;height:470px;padding:34px">
+    <div style="font-size:17px;font-weight:700;letter-spacing:2px;color:var(--mut)">ANY AI, NO CONNECTION</div>
+    <div style="margin-top:22px;background:#f1f3f8;border-radius:14px;padding:18px 22px;font-size:22px;width:520px;margin-left:auto">What's Spain's real GDP growth forecast for 2027?</div>
+    <div style="margin-top:22px;font-size:26px;line-height:1.5">"Around <span class="ph">[X.X]%</span>, according to various sources."</div>
+    <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
+      <span class="pill" style="border-color:#e3a3a3;color:#b13a3a">? Source unknown</span><span class="pill" style="border-color:#e3a3a3;color:#b13a3a">? Date unknown</span><span class="pill" style="border-color:#e3a3a3;color:#b13a3a">? Method unknown</span></div>
+  </div>
+  <div class="abs card" id="s2b" style="left:960px;top:390px;width:890px;height:470px;padding:34px;border-color:var(--navy);border-width:2.5px">
+    <div style="font-size:17px;font-weight:700;letter-spacing:2px;color:var(--orange)">WITH FOCUSECONOMICS CONNECTED</div>
+    <div style="margin-top:22px;background:#f1f3f8;border-radius:14px;padding:18px 22px;font-size:22px;width:520px;margin-left:auto">What's Spain's real GDP growth forecast for 2027?</div>
+    <div style="margin-top:20px;display:flex;gap:30px;align-items:center">
+      <div><div class="pill" style="font-size:15px"><span class="dotg"></span>Used FocusEconomics</div>
+      <div style="font-size:64px;font-weight:800;letter-spacing:-2px;margin-top:12px"><span class="ph">[X.X]%</span></div>
+      <div style="font-size:19px;color:var(--mut)">Consensus Forecast · <span class="ph">[N]</span> forecasters</div></div>
+      <div id="s2d" style="flex:1"></div></div>
+    <div style="margin-top:22px;display:flex;gap:12px"><span class="pill" style="border-color:#9ccfb0;color:#1f7a45">✓ Sourced</span><span class="pill" style="border-color:#9ccfb0;color:#1f7a45">✓ Dated: <span class="ph">[Mon YYYY]</span></span></div>
+  </div>
+</div>
+
+<!-- S3 connect 9-17 -->
+<div class="scene light" id="S3">
+  <div class="win claude" id="w3"><div class="chrome"><div class="d"></div><div class="d"></div><div class="d"></div><div class="url">claude.ai/settings/connectors</div><div class="tag">Claude</div></div>
+  <div class="body"><div class="side"><div>New chat</div><div>Projects</div><div class="sel">Connectors</div><div class="sec">Recent</div><div class="rec">Q3 market note</div><div class="rec">Planning review</div><div class="rec">Country risk scan</div></div>
+  <div class="main" style="padding:44px 60px">
+    <div class="serif" style="font-size:44px">Connectors</div>
+    <div style="font-size:20px;color:#6b6a63;margin-top:8px">Connect your tools so the assistant can work with your data.</div>
+    <div class="card" style="margin-top:36px;padding:26px 30px;display:flex;align-items:center;gap:22px;background:#fffdf9">
+      <div style="width:60px;height:60px;border-radius:12px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;letter-spacing:-1px">FE</div>
+      <div style="flex:1"><div style="font-size:24px;font-weight:700">FocusEconomics</div><div style="font-size:18px;color:#6b6a63;margin-top:4px">Consensus Forecasts, actuals and history, with the report date on every figure.</div></div>
+      <div class="btn" id="b3c" style="width:150px;height:48px;border:1.5px solid #2b2a26;font-size:19px">Connect</div>
+      <div class="pill" id="b3ok" style="opacity:0;position:absolute;right:90px;font-size:18px;border-color:#9ccfb0;color:#1f7a45"><span class="dotg"></span>Connected</div>
+    </div>
+    <div id="b3caps" style="margin-top:30px;opacity:0"><div style="font-size:16px;color:#6b6a63;margin-bottom:12px">Your assistant can now use</div>
+      <div style="display:flex;gap:12px"><span class="pill">Consensus Forecasts</span><span class="pill">Actuals</span><span class="pill">Forecast history</span><span class="pill">Report dates on every figure</span></div></div>
+    <div class="card" style="margin-top:34px;height:80px;opacity:.5"></div><div class="card" style="margin-top:16px;height:80px;opacity:.5"></div>
+  </div></div></div>
+  <div class="abs" id="m3" style="left:170px;top:120px;width:1580px;height:770px;background:rgba(19,35,75,.45);opacity:0;border-radius:14px;z-index:5"></div>
+  <div class="abs card" id="mod3" style="left:670px;top:290px;width:580px;padding:40px 44px;box-shadow:0 30px 70px rgba(19,35,75,.35);z-index:6;opacity:0">
+    <div style="font-size:34px;letter-spacing:-1.5px"><b style="font-weight:800">FOCUS</b><span style="font-weight:300">ECONOMICS</span></div>
+    <div style="font-size:23px;font-weight:700;margin-top:18px;line-height:1.3">Sign in with your FocusEconomics account</div>
+    <div id="em" style="margin-top:22px;height:52px;border:1.5px solid var(--line);border-radius:9px;padding:13px 16px;font-size:19px;background:#f8fafd"></div>
+    <div id="pw" style="margin-top:14px;height:52px;border:1.5px solid var(--line);border-radius:9px;padding:13px 16px;font-size:22px;letter-spacing:3px;background:#f8fafd"></div>
+    <div class="btn" id="sgn" style="display:flex;width:100%;margin-top:20px;height:54px;background:var(--navy);color:#fff;font-size:20px">Sign in</div>
+    <div style="font-size:15px;color:var(--mut);margin-top:14px;text-align:center">The assistant only sees what your subscription covers.</div>
+  </div>
+</div>
+
+<!-- S4 ask 17-25 -->
+<div class="scene light" id="S4">
+  <div class="win claude"><div class="chrome"><div class="d"></div><div class="d"></div><div class="d"></div><div class="url">claude.ai/new</div><div class="tag">Claude</div></div>
+  <div class="body"><div class="side"><div class="sel">New chat</div><div>Projects</div><div>Connectors</div><div class="sec">Recent</div><div class="rec">Q3 market note</div><div class="rec">Planning review</div><div class="rec">Country risk scan</div></div>
+  <div class="main" style="padding:120px 150px">
+    <div class="pill" style="font-size:16px"><span class="dotg"></span>FocusEconomics · Connected</div>
+    <div class="serif" style="font-size:54px;margin-top:34px">What should we build today?</div>
+    <div class="card" style="margin-top:44px;padding:28px 32px;min-height:250px;background:#fffdf9;position:relative">
+      <div id="ty4" style="font-size:25px;line-height:1.55;min-height:150px"></div>
+      <div class="pill" style="font-size:15px;position:absolute;left:30px;bottom:24px"><span class="dotg"></span>FocusEconomics</div>
+      <div class="btn" id="snd4" style="position:absolute;right:26px;bottom:20px;width:52px;height:52px;border-radius:26px;background:#c96442;color:#fff;font-size:26px">↑</div>
+    </div>
+  </div></div></div>
+</div>
+
+<!-- S5 build 25-40 (Claude) / S6 rerun 40-50 (ChatGPT) share structure via two windows -->
+<div class="scene light" id="S5">
+  <div class="win claude"><div class="chrome"><div class="d"></div><div class="d"></div><div class="d"></div><div class="url">claude.ai/chat/2027-budget-assumptions</div><div class="tag">Claude</div></div>
+  <div class="body"><div class="side" style="width:190px"><div>New chat</div><div>Projects</div><div>Connectors</div><div class="sec">Recent</div><div class="sel rec" style="opacity:1">2027 budget…</div><div class="rec">Q3 market note</div></div>
+  <div class="main" style="display:flex">
+    <div style="width:560px;padding:26px 28px;border-right:1px solid #e3dccd;display:flex;flex-direction:column;gap:18px">
+      <div style="background:#e9e2d3;border-radius:14px;padding:16px 20px;font-size:18px;line-height:1.45;margin-left:30px">Build our 2027 budget assumptions for Spain, Mexico, Brazil and Germany. Save it as a template so we can rerun it.</div>
+      <div id="t5" style="font-size:19px;line-height:1.5"><div class="pill" id="tc5" style="font-size:16px"><span class="dotg" style="background:var(--orange)" id="tcd"></span><span id="tct">Using FocusEconomics…</span></div>
+        <div style="margin-top:18px;font-weight:600">I'll pull the latest Consensus Forecasts and build the table.</div>
+        <div style="margin-top:14px">
+          <div class="step" id="p1"><div class="c"></div>Connected to FocusEconomics</div>
+          <div class="step" id="p2"><div class="c"></div>Pulled the latest Consensus Forecasts</div>
+          <div class="step" id="p3"><div class="c"></div>Built the forecaster panel</div>
+          <div class="step" id="p4"><div class="c"></div>Filling the assumptions table</div>
+          <div class="step" id="p5"><div class="c"></div>Saved as a rerunnable template</div></div></div>
+    </div>
+    <div style="flex:1;padding:26px 30px;background:#fffdf9">
+      <div class="card" id="a5" style="padding:20px 24px;display:flex;gap:20px;align-items:center">
+        <div style="width:250px"><div style="font-size:16px;color:var(--mut)">Spain · Real GDP growth, 2027</div><div style="font-size:60px;font-weight:800;letter-spacing:-2px;margin-top:2px"><span class="ph">[X.X]%</span></div><div style="font-size:15px;color:var(--mut)">Consensus · <span class="ph">[N]</span> forecasters</div></div>
+        <div id="d5" style="flex:1"></div></div>
+      <div class="card" style="margin-top:14px;padding:14px 22px">
+        <div style="display:flex;align-items:center"><div style="font-size:22px;font-weight:700">Budget assumptions</div><div class="pill" id="st5" style="margin-left:auto;font-size:15px">Building…</div></div>
+        <table style="margin-top:6px"><tr><th>Market</th><th>Consensus</th><th>Low</th><th>High</th><th>Report date</th></tr>
+        <tr class="r5"><td>Spain</td><td><span class="ph">[X.X]%</span></td><td><span class="ph">[A]%</span></td><td><span class="ph">[B]%</span></td><td><span class="ph">[Mon YYYY]</span></td></tr>
+        <tr class="r5"><td>Mexico</td><td><span class="ph">[X.X]%</span></td><td><span class="ph">[A]%</span></td><td><span class="ph">[B]%</span></td><td><span class="ph">[Mon YYYY]</span></td></tr>
+        <tr class="r5"><td>Brazil</td><td><span class="ph">[X.X]%</span></td><td><span class="ph">[A]%</span></td><td><span class="ph">[B]%</span></td><td><span class="ph">[Mon YYYY]</span></td></tr>
+        <tr class="r5"><td>Germany</td><td><span class="ph">[X.X]%</span></td><td><span class="ph">[A]%</span></td><td><span class="ph">[B]%</span></td><td><span class="ph">[Mon YYYY]</span></td></tr></table>
+        <div style="font-size:14px;color:var(--mut);margin-top:8px">Source: FocusEconomics Consensus Forecast</div>
+      </div>
+    </div>
+  </div></div></div>
+</div>
+
+<div class="scene light" id="S6">
+  <div class="win chatgpt"><div class="chrome"><div class="d"></div><div class="d"></div><div class="d"></div><div class="url">chatgpt.com/g/2027-budget-assumptions</div><div class="tag" style="background:#111">ChatGPT</div></div>
+  <div class="body"><div class="side" style="width:190px"><div>New chat</div><div>Projects</div><div>Connectors</div><div class="sec">Recent</div><div class="sel rec" style="opacity:1">2027 budget…</div><div class="rec">Q3 market note</div></div>
+  <div class="main" style="padding:26px 40px;background:#fff">
+    <div class="card" id="n6" style="position:absolute;right:40px;top:22px;width:700px;padding:14px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 12px 30px rgba(19,35,75,.18);z-index:5">
+      <span class="dotg" style="background:var(--orange)"></span><div style="flex:1"><div style="font-size:18px;font-weight:700">New FocusEconomics survey published</div><div style="font-size:14px;color:var(--mut)">Report date: <span class="ph">[Mon+1 YYYY]</span></div></div>
+      <div class="btn" id="rr6" style="background:var(--navy);color:#fff;font-size:16px;padding:10px 20px">Rerun template</div></div>
+    <div style="margin-top:100px;display:flex;gap:30px">
+      <div class="card" style="flex:1.45;padding:20px 24px;position:relative">
+        <div style="display:flex;align-items:center"><div style="font-size:24px;font-weight:700">Budget assumptions</div><div class="pill" id="st6" style="margin-left:auto;font-size:15px">Ready</div></div>
+        <table style="margin-top:6px"><tr><th>Market</th><th>Consensus</th><th>Low</th><th>High</th><th>Report date</th></tr>
+        <tr class="r6"><td>Spain</td><td><span class="ph">[X.X]%</span></td><td><span class="ph">[A]%</span></td><td><span class="ph">[B]%</span></td><td><span class="ph d6">[Mon YYYY]</span></td></tr>
+        <tr class="r6"><td>Mexico</td><td><span class="ph">[X.X]%</span></td><td><span class="ph">[A]%</span></td><td><span class="ph">[B]%</span></td><td><span class="ph d6">[Mon YYYY]</span></td></tr>
+        <tr class="r6"><td>Brazil</td><td><span class="ph">[X.X]%</span></td><td><span class="ph">[A]%</span></td><td><span class="ph">[B]%</span></td><td><span class="ph d6">[Mon YYYY]</span></td></tr>
+        <tr class="r6"><td>Germany</td><td><span class="ph">[X.X]%</span></td><td><span class="ph">[A]%</span></td><td><span class="ph">[B]%</span></td><td><span class="ph d6">[Mon YYYY]</span></td></tr></table>
+        <div style="font-size:14px;color:var(--mut);margin-top:8px">Source: FocusEconomics Consensus Forecast</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:16px">
+        <div style="font-size:15px;font-weight:700;letter-spacing:1.5px;color:var(--mut)">SAME CONSENSUS, EVERY BUILD</div>
+        <div class="card b6" style="padding:16px 20px;display:flex;align-items:center"><div><div style="font-size:20px;font-weight:700">Market-briefing agent</div><div style="font-size:15px;color:var(--mut)">A note after every new survey</div></div><div class="pill u6" style="margin-left:auto;font-size:14px">Sent</div></div>
+        <div class="card b6" style="padding:16px 20px;display:flex;align-items:center"><div><div style="font-size:20px;font-weight:700">Planning dashboard</div><div style="font-size:15px;color:var(--mut)">Consensus next to your plan</div></div><div class="pill u6" style="margin-left:auto;font-size:14px">Updated</div></div>
+        <div class="card b6" style="padding:16px 20px;display:flex;align-items:center"><div><div style="font-size:20px;font-weight:700">Scenario note</div><div style="font-size:15px;color:var(--mut)">High and low cases, sourced</div></div><div class="pill u6" style="margin-left:auto;font-size:14px">Updated</div></div>
+      </div>
+    </div>
+  </div></div></div>
+</div>
+
+<!-- S7 end 50-59 -->
+<div class="scene dark" id="S7">
+  <div class="abs" style="left:70px;top:230px;width:1500px">
+    <div id="e1" style="display:flex;gap:90px">
+      <div><div style="font-size:110px;font-weight:800;color:var(--orange);line-height:1">1</div><div style="font-size:30px;font-weight:600;margin-top:8px">Connect</div><div style="font-size:20px;color:rgba(255,255,255,.65);margin-top:4px">Add the connector, sign in</div></div>
+      <div><div style="font-size:110px;font-weight:800;color:var(--orange);line-height:1">2</div><div style="font-size:30px;font-weight:600;margin-top:8px">Ask</div><div style="font-size:20px;color:rgba(255,255,255,.65);margin-top:4px">In plain English</div></div>
+      <div><div style="font-size:110px;font-weight:800;color:var(--orange);line-height:1">3</div><div style="font-size:30px;font-weight:600;margin-top:8px">Rerun</div><div style="font-size:20px;color:rgba(255,255,255,.65);margin-top:4px">Every new survey</div></div>
+    </div>
+    <h1 id="e2" style="font-size:112px;margin-top:80px">Build with the <span class="blue">Consensus.</span></h1>
+    <div id="e3" style="font-size:32px;margin-top:26px;color:rgba(255,255,255,.88)">Sourced, dated forecasts from 1,200+ economists, now in your AI.</div>
+    <div id="e4" style="margin-top:44px;display:flex;gap:18px;align-items:center"><span style="font-size:22px;color:rgba(255,255,255,.7)">Works with</span><span class="chip"><i></i>Claude</span><span class="chip"><i></i>ChatGPT</span>
+      <div class="btn" style="margin-left:40px;background:var(--orange);color:#fff;font-size:24px;padding:16px 36px">Book a demo →</div></div>
+  </div>
+</div>
+
+</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function rv(el,t,a,d=.55,dy=18){const p=eo(seg(t,a,a+d));el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`;}
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+
+/* irregular, skewed forecaster distribution (not a perfect pyramid) */
+const H=[1,1,3,2,5,8,6,7,4,3,2,1,2,0,1];
+function mkDots(host,r,dark){
+  const gap=r*2.5,w=H.length*gap+r*2,mh=Math.max(...H),pad=Math.round(r*6.4),h=mh*gap+r*3+pad;
+  let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" style="display:block">`,n=0;
+  const base=h-pad;
+  H.forEach((c,i)=>{for(let k=0;k<c;k++){s+=`<circle class="dp" data-o="${(i*7+k*3+rnd(n)*6).toFixed(2)}" cx="${r+gap*i+r}" cy="${base-r-k*gap}" r="${r}" fill="${dark?'#7cc4f0':'#1f3d82'}"/>`;n++;}});
+  const mx=r*2+gap*6.2;
+  s+=`<line x1="${r}" x2="${w-r}" y1="${base+r*2.2}" y2="${base+r*2.2}" stroke="${dark?'rgba(255,255,255,.5)':'#9aa6c4'}" stroke-width="3"/>`;
+  s+=`<circle class="dp" data-o="999" cx="${mx}" cy="${base+r*2.2}" r="${r*1.35}" fill="#e8792b"/>`;
+  s+=`<text x="${r}" y="${base+r*5.4}" font-size="${r*1.6}" fill="${dark?'rgba(255,255,255,.7)':'#6b7794'}" font-family="Inter">Low [A]%</text>`;
+  s+=`<text x="${w-r}" y="${base+r*5.4}" text-anchor="end" font-size="${r*1.6}" fill="${dark?'rgba(255,255,255,.7)':'#6b7794'}" font-family="Inter">High [B]%</text>`;
+  s+=`<text x="${mx}" y="${base+r*5.4}" text-anchor="middle" font-size="${r*1.6}" font-weight="700" fill="#e8792b" font-family="Inter">Consensus</text></svg>`;
+  host.innerHTML=s;
+}
+function setDots(host,p){const c=[...host.querySelectorAll('.dp')];const max=Math.max(...c.map(e=>+e.dataset.o).filter(v=>v<900));
+  c.forEach(e=>{const o=+e.dataset.o;const q=o>900?clamp((p-.85)/.15):clamp((p*1.25-o/max*.9)*6);e.style.opacity=q;});}
+mkDots($('#s1d'),15,true);mkDots($('#s2d'),9,false);mkDots($('#d5'),6.5,false);
+
+const T=59;
+const scenes=[['S1',0,4.4],['S2',4,9.6],['S3',9.2,17.4],['S4',17,25.4],['S5',25,40.4],['S6',40,50.4],['S7',50,59.01]];
+const caps=[[9.8,16.8,'Connect once. <b>Sign in with your FocusEconomics account.</b>'],[17.8,24.8,'Ask in <b>plain English.</b>'],[27.5,39.6,'Sourced from the <b>Consensus Forecast.</b> Every row dated.'],[41,49.6,'A new survey is published. <b>Rerun the same table.</b>']];
+
+/* cursor keyframes: [t, selector, dx, dy, alpha] */
+const K=[[9.4,'#b3c',160,120,0],[9.8,'#b3c',120,80,1],[10.7,'#b3c',0,0,1],
+ [12.2,'#em',60,10,1],[13.9,'#sgn',-30,0,1],[14.4,'#sgn',0,0,1],[15.0,'#sgn',140,160,0.0],
+ [17.6,'#snd4',-400,-120,0],[18.2,'#ty4',300,60,1],[23.3,'#snd4',-10,0,1],[24.0,'#snd4',0,0,1],[24.6,'#snd4',60,60,0],
+ [40.6,'#rr6',-250,260,0],[41.2,'#rr6',-200,200,1],[43.2,'#rr6',0,0,1],[44.2,'#rr6',80,120,0]];
+const clicks=[10.9,14.5,24.0,43.5];
+
+const TY='Build our 2027 budget assumptions for Spain, Mexico, Brazil and Germany. Use Consensus, high and low, with report dates. Save it as a template so we can rerun it after each new survey.';
+const EM='analyst@yourcompany.com';
+
+function render(t){
+  // scene opacities (crossfade)
+  scenes.forEach(([id,a,b])=>{const e=$('#'+id);let o=0;if(t>=a&&t<=b){o=Math.min(seg(t,a,a+.4),1-seg(t,b-.4,b));if(a===0)o=Math.min(1,1-seg(t,b-.4,b));if(b>59)o=seg(t,a,a+.4);}e.style.opacity=o;e.style.zIndex=scenes.findIndex(x=>x[0]===id)+1;});
+  // chrome colour: dark scenes
+  const dark=(t<4)||(t>=50);
+  $('#mark').style.color=dark?'#fff':'#13234b';$('#fe').style.color=dark?'#fff':'#13234b';
+  $('#illus').className=dark?'dark-illus':'';$('#illus').style.color=dark?'rgba(255,255,255,.5)':'#6b7794';
+  $('#progf').style.width=(t/T*100)+'%';
+  $('#prog').style.background=dark?'rgba(255,255,255,.2)':'rgba(120,135,170,.25)';
+  // steps tracker
+  const stp=t>=9.4&&t<50.4;$('#steps').style.opacity=stp?Math.min(seg(t,9.4,9.9),1-seg(t,50,50.4)):0;
+  $('#s1').className=(t>=9.2&&t<17)?'on':'';$('#s2').className=(t>=17&&t<40.2)?'on':'';$('#s3').className=(t>=40.2)?'on':'';
+  // caption
+  let cp=null;for(const c of caps)if(t>=c[0]&&t<=c[1])cp=c;
+  const ce=$('#cap');if(cp){ce.innerHTML=cp[2];ce.style.opacity=Math.min(seg(t,cp[0],cp[0]+.4),1-seg(t,cp[1]-.35,cp[1]));}else ce.style.opacity=0;
+
+  // S1
+  rv($('#s1k'),t,.2);rv($('#s1h'),t,.4,.7,24);rv($('#s1s'),t,1.2);rv($('#s1c'),t,1.9);
+  setDots($('#s1d'),eio(seg(t,.8,3.4)));
+  // S2
+  rv($('#s2h'),t,4.3,.6);rv($('#s2a'),t,5.0,.6);rv($('#s2b'),t,6.9,.6);setDots($('#s2d'),eio(seg(t,7.6,9.2)));
+  // S3
+  const ty=(s,a,b,x)=>s.slice(0,Math.floor(clamp((x-a)/(b-a))*s.length));
+  const modIn=seg(t,11.0,11.4)*(1-seg(t,14.6,15.0));
+  $('#m3').style.opacity=modIn;$('#mod3').style.opacity=modIn;$('#mod3').style.transform=`translateY(${(1-eo(seg(t,11,11.5)))*20}px)`;
+  $('#em').textContent=ty(EM,11.8,13.0,t);$('#pw').textContent='•'.repeat(Math.floor(clamp((t-13.0)/(0.7))*10));
+  const con=seg(t,15.1,15.4);$('#b3c').style.opacity=1-con;$('#b3ok').style.opacity=con;$('#b3caps').style.opacity=seg(t,15.6,16.2);
+  // S4
+  const tt=ty(TY,18.3,23.0,t);$('#ty4').innerHTML=tt+(t>18.2&&t<24&&Math.floor(t*2)%2===0?'<span style="border-left:2px solid #333;margin-left:1px"></span>':'');
+  // S5
+  const u=t-25;
+  const tcDone=t>26.3;$('#tct').textContent=tcDone?'Used FocusEconomics · Consensus Forecast':'Using FocusEconomics…';$('#tcd').style.background=tcDone?'#2ba35b':'var(--orange)';
+  [[26.0,27.0,'p1'],[27.0,29.0,'p2'],[29.0,31.5,'p3'],[31.5,36.0,'p4'],[36.0,37.0,'p5']].forEach(([a,b,id],i)=>{
+    const e=$('#'+id);const done=t>=b,act=t>=a&&t<b;e.className='step'+(done?' done':act?' act':'');e.style.opacity=t>=a-.3?1:.35;});
+  $$('.step .c').forEach(c=>{if(c.parentNode.classList.contains('act'))c.style.transform=`rotate(${t*360}deg)`;else c.style.transform='';});
+  rv($('#a5'),t,29.2,.6);setDots($('#d5'),eio(seg(t,29.8,32.2)));
+  $$('.r5').forEach((r,i)=>{const a=32.4+i*0.9;r.style.opacity=seg(t,a,a+.4);r.style.background=(t>a&&t<a+1.2)?'rgba(232,121,43,.09)':'transparent';});
+  const rdy=t>=36.6;$('#st5').textContent=rdy?'Ready':'Building…';$('#st5').style.color=rdy?'#1f7a45':'#b2601c';$('#st5').style.borderColor=rdy?'#9ccfb0':'#f0c9a5';
+  // S6
+  rv($('#n6'),t,41.0,.5,-14);
+  const rr=seg(t,43.6,44.1);
+  $$('.d6').forEach((e,i)=>{e.textContent=t>=44.0+i*.25?'[Mon+1 YYYY]':'[Mon YYYY]';e.style.background=(t>=44.0+i*.25&&t<46.5)?'rgba(69,170,230,.35)':'';});
+  $('#st6').textContent=(t>=43.6&&t<44.6)?'Rerunning…':'Ready';
+  $$('.b6').forEach((e,i)=>{const a=46.2+i*.5;e.style.opacity=t<45.8?.0:seg(t,a-.3,a+.3);});
+  $$('.u6').forEach((e,i)=>{e.style.background=t>=47.4+i*.3?'rgba(31,122,69,.12)':'#fff';e.style.color=t>=47.4+i*.3?'#1f7a45':'#13234b';});
+  // S7
+  rv($('#e1'),t,50.5,.6);rv($('#e2'),t,52.0,.7,24);rv($('#e3'),t,53.4,.6);rv($('#e4'),t,54.6,.6);
+
+  // cursor
+  const cur=$('#cur');let kx=null;
+  for(let i=0;i<K.length-1;i++){const a=K[i],b=K[i+1];if(t>=a[0]&&t<=b[0]){kx=[a,b];break;}}
+  if(kx){const [a,b]=kx;const p=eio(seg(t,a[0],b[0]));const pos=k=>{const r=$(k[1]).getBoundingClientRect();return [r.left+r.width/2+k[2],r.top+r.height/2+k[3]];};
+    const A=pos(a),B=pos(b);cur.style.opacity=a[4]+(b[4]-a[4])*p;cur.style.transform=`translate(${A[0]+(B[0]-A[0])*p}px,${A[1]+(B[1]-A[1])*p}px)`;
+  }else cur.style.opacity=0;
+  const rp=$('#rip');rp.style.opacity=0;
+  for(const c of clicks){if(t>=c&&t<=c+.5){const q=seg(t,c,c+.5);const m=cur.style.transform.match(/translate\(([-\d.]+)px,([-\d.]+)px\)/);if(m){rp.style.transform=`translate(${m[1]}px,${m[2]}px) scale(${.4+q*1.4})`;rp.style.opacity=1-q;}}}
+}
+window.render=render;render(0);
+</script></body></html>
