@@ -15,7 +15,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#000;font-family
 .mark i:before{content:"";position:absolute;left:0;top:50%;width:100%;height:2px;background:currentColor;transform:translateY(-50%);opacity:.7}
 .mark i:after{content:"";position:absolute;left:8px;top:1px;width:10px;height:10px;border-radius:50%;background:var(--orange)}
 .fe{position:absolute;left:70px;bottom:52px;font-size:34px;letter-spacing:-1.5px;z-index:20}
-.fe b{font-weight:800}.fe span{font-weight:300}
+.fe img{height:30px;width:auto;display:block}
 .ph{background:rgba(232,121,43,.12);border-radius:5px;padding:0 5px;font-weight:700;white-space:nowrap}
 .dark .ph{background:rgba(255,255,255,.14)}
 /* title scene */
@@ -80,13 +80,14 @@ td:first-child{font-weight:600}
 .sfoot i{width:32px;height:32px;border-radius:50%;background:#c3c9d8;display:block;font-style:normal;text-align:center;line-height:32px;font-weight:700;color:#fff;font-size:14px}
 .note{font-size:13px;color:#8a8f9c;text-align:center;margin-top:10px}
 .mini{font-size:14px;border:1.5px solid var(--line);border-radius:8px;padding:5px 12px;margin-left:8px;background:#fff;font-weight:600;color:#44506d}
+.uc{width:420px;height:560px;padding:26px 26px 22px}.uc .role{display:inline-block;font-size:15px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);border:1.5px solid #f0c9a5;border-radius:20px;padding:5px 14px}.uc .q{font-size:26px;font-weight:700;line-height:1.3;margin-top:18px;min-height:104px}.uc .out{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);font-weight:700;margin-top:6px}.uc .art{margin-top:10px;background:#f7f9fd;border:1.5px solid var(--line);border-radius:10px;padding:8px;min-height:260px}
 .det b{display:inline-block;width:82px;color:#44506d}
 </style></head>
 <body><div id="stage">
 
 <!-- persistent chrome -->
 <div class="mark" id="mark"><i></i>AI Ready</div>
-<div class="fe" id="fe"><b>FOCUS</b><span>ECONOMICS</span></div>
+<div class="fe" id="fe"><img id="logoN" src="assets/focuseconomics-logo-navy.png"><img id="logoW" src="assets/focuseconomics-logo-white.png" style="display:none"></div>
 <div id="steps"><div id="s1">1 Connect</div><div id="s2">2 Ask</div><div id="s3">3 Rerun</div></div>
 <div id="cap"></div>
 <div id="illus">Illustrative demo · figures are placeholders</div>
@@ -135,7 +136,7 @@ td:first-child{font-weight:600}
     <div class="serif" style="font-size:44px">Connectors</div>
     <div style="font-size:20px;color:#6b6a63;margin-top:8px">Connect your tools so the assistant can work with your data.</div>
     <div class="card" style="margin-top:36px;padding:26px 30px;display:flex;align-items:center;gap:22px;background:#fffdf9">
-      <div style="width:60px;height:60px;border-radius:12px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;letter-spacing:-1px">FE</div>
+      <div style="width:150px;height:60px;border-radius:12px;background:#fff;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center"><img src="assets/focuseconomics-logo-navy.png" style="width:120px;display:block"></div>
       <div style="flex:1"><div style="font-size:24px;font-weight:700">FocusEconomics</div><div style="font-size:18px;color:#6b6a63;margin-top:4px">Consensus Forecasts, actuals and history, with the report date on every figure.</div></div>
       <div class="btn" id="b3c" style="width:150px;height:48px;border:1.5px solid #2b2a26;font-size:19px">Connect</div>
       <div class="pill" id="b3ok" style="opacity:0;position:absolute;right:90px;font-size:18px;border-color:#9ccfb0;color:#1f7a45"><span class="dotg"></span>Connected</div>
@@ -146,7 +147,7 @@ td:first-child{font-weight:600}
   </div></div></div>
   <div class="abs" id="m3" style="left:170px;top:120px;width:1580px;height:770px;background:rgba(19,35,75,.45);opacity:0;border-radius:14px;z-index:5"></div>
   <div class="abs card" id="mod3" style="left:670px;top:290px;width:580px;padding:40px 44px;box-shadow:0 30px 70px rgba(19,35,75,.35);z-index:6;opacity:0">
-    <div style="font-size:34px;letter-spacing:-1.5px"><b style="font-weight:800">FOCUS</b><span style="font-weight:300">ECONOMICS</span></div>
+    <img src="assets/focuseconomics-logo-navy.png" style="height:30px;display:block">
     <div style="font-size:23px;font-weight:700;margin-top:18px;line-height:1.3">Sign in with your FocusEconomics account</div>
     <div id="em" style="margin-top:22px;height:52px;border:1.5px solid var(--line);border-radius:9px;padding:13px 16px;font-size:19px;background:#f8fafd"></div>
     <div id="pw" style="margin-top:14px;height:52px;border:1.5px solid var(--line);border-radius:9px;padding:13px 16px;font-size:22px;letter-spacing:3px;background:#f8fafd"></div>
@@ -234,7 +235,37 @@ td:first-child{font-weight:600}
   </div></div></div>
 </div>
 
-<!-- S7 end 50-59 -->
+
+<!-- S6b practical uses -->
+<div class="scene light" id="S6b">
+  <div class="abs" id="u0" style="left:70px;top:130px;width:1700px">
+    <div class="kicker">Put it to work</div>
+    <h1 style="font-size:62px;margin-top:14px">From budget to board paper, <span style="color:var(--orange)">built on the Consensus.</span></h1>
+  </div>
+  <div class="abs" style="left:70px;top:310px;display:flex;gap:24px">
+    <div class="card uc" id="u1"><div class="role">FP&amp;A</div><div class="q">“Update our 2027 budget assumptions.”</div><div class="out">Spreadsheet</div>
+      <div class="art"><table style="font-size:14px"><tr><th style="padding:6px 8px">Market</th><th style="padding:6px 8px">Consensus</th><th style="padding:6px 8px">Low</th><th style="padding:6px 8px">High</th></tr>
+      <tr><td style="font-size:15px;padding:8px">Spain</td><td style="font-size:15px;padding:8px"><span class="ph">[X.X]%</span></td><td style="font-size:15px;padding:8px"><span class="ph">[A]%</span></td><td style="font-size:15px;padding:8px"><span class="ph">[B]%</span></td></tr>
+      <tr><td style="font-size:15px;padding:8px">Mexico</td><td style="font-size:15px;padding:8px"><span class="ph">[X.X]%</span></td><td style="font-size:15px;padding:8px"><span class="ph">[A]%</span></td><td style="font-size:15px;padding:8px"><span class="ph">[B]%</span></td></tr>
+      <tr><td style="font-size:15px;padding:8px">Brazil</td><td style="font-size:15px;padding:8px"><span class="ph">[X.X]%</span></td><td style="font-size:15px;padding:8px"><span class="ph">[A]%</span></td><td style="font-size:15px;padding:8px"><span class="ph">[B]%</span></td></tr></table></div></div>
+    <div class="card uc" id="u2"><div class="role">Strategy</div><div class="q">“Brief me on Mexico before Monday’s meeting.”</div><div class="out">Briefing note</div>
+      <div class="art" style="padding:18px 20px"><div style="font-weight:800;font-size:18px">Mexico · outlook briefing</div>
+      <div style="font-size:14px;line-height:1.55;margin-top:10px;color:#2c3a5e">• Real GDP growth, 2027: <span class="ph">[X.X]%</span> Consensus, range <span class="ph">[A]%</span> to <span class="ph">[B]%</span><br>• Inflation, 2027: <span class="ph">[X.X]%</span><br>• Key risk: <span class="ph">[text]</span></div>
+      <div style="font-size:12px;color:var(--mut);margin-top:12px">Source: FocusEconomics Consensus Forecast, <span class="ph">[Mon YYYY]</span></div></div></div>
+    <div class="card uc" id="u3"><div class="role">Risk</div><div class="q">“Stress-test our plan against the low case.”</div><div class="out">Scenario view</div>
+      <div class="art" style="padding:20px">
+        <div style="font-size:13px;color:var(--mut)">Brazil · real GDP growth, 2027</div>
+        <div style="margin-top:14px;font-size:14px">Downside <span class="ph">[A]%</span><div style="height:16px;width:55%;background:#9db1d6;border-radius:4px;margin-top:5px"></div></div>
+        <div style="margin-top:14px;font-size:14px">Base (Consensus) <span class="ph">[X.X]%</span><div style="height:16px;width:76%;background:var(--orange);border-radius:4px;margin-top:5px"></div></div>
+        <div style="margin-top:14px;font-size:14px">Upside <span class="ph">[B]%</span><div style="height:16px;width:96%;background:#1f3d82;border-radius:4px;margin-top:5px"></div></div></div></div>
+    <div class="card uc" id="u4"><div class="role">Leadership</div><div class="q">“Add a macro outlook slide to the board paper.”</div><div class="out">Slide</div>
+      <div class="art" style="padding:0;overflow:hidden"><div style="background:var(--navy);color:#fff;padding:12px 16px;font-weight:700;font-size:16px">Macro outlook, 2027</div>
+      <div style="padding:10px 16px"><div id="u4d"></div><div style="font-size:12px;color:var(--mut);margin-top:6px">Spain · real GDP growth · <span class="ph">[X.X]%</span> Consensus</div>
+      <div style="font-size:11px;color:var(--mut);margin-top:6px">Source: FocusEconomics Consensus Forecast, <span class="ph">[Mon YYYY]</span></div></div></div></div>
+  </div>
+</div>
+
+<!-- S7 end -->
 <div class="scene dark" id="S7">
   <div class="abs" style="left:70px;top:200px;width:1700px">
     <div id="e1" style="display:flex;gap:70px">
@@ -276,7 +307,7 @@ function mkDots(host,r,dark){
 }
 function setDots(host,p){const c=[...host.querySelectorAll('.dp')];const max=Math.max(...c.map(e=>+e.dataset.o).filter(v=>v<900));
   c.forEach(e=>{const o=+e.dataset.o;const q=o>900?clamp((p-.85)/.15):clamp((p*1.25-o/max*.9)*6);e.style.opacity=q;});}
-mkDots($('#s1d'),15,true);mkDots($('#s2d'),6.5,false);mkDots($('#d5'),6.5,false);
+mkDots($('#s1d'),15,true);mkDots($('#u4d'),3.6,false);mkDots($('#s2d'),6.5,false);mkDots($('#d5'),6.5,false);
 
 
 function setup(){
@@ -292,8 +323,8 @@ function setup(){
 setup();
 const SX="I'll pull the latest Consensus Forecasts and build the table.";
 const T=59;
-const scenes=[['S1',0,4.4],['S2',4,9.6],['S3',9.2,17.4],['S4',17,25.4],['S5',25,40.4],['S6',40,50.4],['S7',50,59.01]];
-const caps=[[9.8,16.8,'<b>Connect once.</b> Sign in with FocusEconomics.'],[17.8,24.8,'Just <b>ask in your own words.</b>'],[27.5,39.6,'Every row <b>sourced and dated.</b>'],[41,49.6,'New survey? <b>Rerun in one click.</b>']];
+const scenes=[['S1',0,4.4],['S2',4,9.6],['S3',9.2,17.4],['S4',17,25.4],['S5',25,40.4],['S6',40,50.4],['S6b',50,59.4],['S7',59,68.01]];
+const caps=[[9.8,16.8,'<b>Connect once.</b> Sign in with FocusEconomics.'],[17.8,24.8,'Just <b>ask in your own words.</b>'],[27.5,39.6,'Every row <b>sourced and dated.</b>'],[41,49.6,'New survey? <b>Rerun in one click.</b>'],[51,58.8,'<b>One connection.</b> Budgets, briefings, scenarios, board papers.']];
 
 /* cursor keyframes: [t, selector, dx, dy, alpha] */
 const K=[[9.4,'#b3c',160,120,0],[9.8,'#b3c',120,80,1],[10.7,'#b3c',0,0,1],
@@ -307,15 +338,15 @@ const EM='analyst@yourcompany.com';
 
 function render(t){
   // scene opacities (crossfade)
-  scenes.forEach(([id,a,b])=>{const e=$('#'+id);let o=0;if(t>=a&&t<=b){o=Math.min(seg(t,a,a+.4),1-seg(t,b-.4,b));if(a===0)o=Math.min(1,1-seg(t,b-.4,b));if(b>59)o=seg(t,a,a+.4);}e.style.opacity=o;e.style.zIndex=scenes.findIndex(x=>x[0]===id)+1;});
+  scenes.forEach(([id,a,b])=>{const e=$('#'+id);let o=0;if(t>=a&&t<=b){o=Math.min(seg(t,a,a+.4),1-seg(t,b-.4,b));if(a===0)o=Math.min(1,1-seg(t,b-.4,b));if(b>60)o=seg(t,a,a+.4);}e.style.opacity=o;e.style.zIndex=scenes.findIndex(x=>x[0]===id)+1;});
   // chrome colour: dark scenes
-  const dark=(t<4)||(t>=50);
-  $('#mark').style.color=dark?'#fff':'#13234b';$('#fe').style.color=dark?'#fff':'#13234b';
+  const dark=(t<4)||(t>=59);
+  $('#mark').style.color=dark?'#fff':'#13234b';$('#logoN').style.display=dark?'none':'block';$('#logoW').style.display=dark?'block':'none';
   $('#illus').className=dark?'dark-illus':'';$('#illus').style.color=dark?'rgba(255,255,255,.5)':'#6b7794';
   $('#progf').style.width=(t/T*100)+'%';
   $('#prog').style.background=dark?'rgba(255,255,255,.2)':'rgba(120,135,170,.25)';
   // steps tracker
-  const stp=t>=9.4&&t<50.4;$('#steps').style.opacity=stp?Math.min(seg(t,9.4,9.9),1-seg(t,50,50.4)):0;
+  const stp=t>=9.4&&t<59.4;$('#steps').style.opacity=stp?Math.min(seg(t,9.4,9.9),1-seg(t,59,59.4)):0;
   $('#s1').className=(t>=9.2&&t<17)?'on':'';$('#s2').className=(t>=17&&t<40.2)?'on':'';$('#s3').className=(t>=40.2)?'on':'';
   // caption
   let cp=null;for(const c of caps)if(t>=c[0]&&t<=c[1])cp=c;
@@ -353,7 +384,8 @@ function render(t){
   $$('.b6').forEach((e,i)=>{const a=46.2+i*.5;e.style.opacity=t<45.8?.0:seg(t,a-.3,a+.3);});
   $$('.u6').forEach((e,i)=>{e.style.background=t>=47.4+i*.3?'rgba(31,122,69,.12)':'#fff';e.style.color=t>=47.4+i*.3?'#1f7a45':'#13234b';});
   // S7
-  rv($('#e1'),t,50.5,.6);rv($('#e2'),t,52.0,.7,24);rv($('#e3'),t,53.4,.6);rv($('#e4'),t,54.6,.6);
+  rv($('#u0'),t,50.3,.6);[1,2,3,4].forEach(i=>rv($('#u'+i),t,51.4+(i-1)*1.4,.6,24));setDots($('#u4d'),eio(seg(t,55.8,57.6)));
+  rv($('#e1'),t,59.5,.6);rv($('#e2'),t,61.0,.7,24);rv($('#e3'),t,62.4,.6);rv($('#e4'),t,63.6,.6);
 
   // cursor
   const cur=$('#cur');let kx=null;
@@ -364,9 +396,9 @@ function render(t){
   const rp=$('#rip');rp.style.opacity=0;
   for(const c of clicks){if(t>=c&&t<=c+.5){const q=seg(t,c,c+.5);const m=cur.style.transform.match(/translate\(([-\d.]+)px,([-\d.]+)px\)/);if(m){rp.style.transform=`translate(${m[1]}px,${m[2]}px) scale(${.4+q*1.4})`;rp.style.opacity=1-q;}}}
 }
-const TM=[[0,4.5,0,4],[4.5,10,4,9],[10,16,9.4,17],[16,22,17,25],[22,35,25,40],[35,43.5,40,50],[43.5,51.5,50,59]];
-function tmap(n){for(const [a,b,c,d] of TM){if(n>=a&&n<=b)return c+(d-c)*(n-a)/(b-a);}return 59;}
+const TM=[[0,4.5,0,4],[4.5,9.5,4,9],[9.5,15.5,9.4,17],[15.5,21.5,17,25],[21.5,33.5,25,40],[33.5,41.5,40,50],[41.5,50.5,50,59],[50.5,57.5,59,68]];
+function tmap(n){for(const [a,b,c,d] of TM){if(n>=a&&n<=b)return c+(d-c)*(n-a)/(b-a);}return 68;}
 const render0=render;
-window.render=function(n){render0(tmap(n));$('#progf').style.width=(n/51.5*100)+'%';};
+window.render=function(n){render0(tmap(n));$('#progf').style.width=(n/57.5*100)+'%';};
 window.render(0);
 </script></body></html>
