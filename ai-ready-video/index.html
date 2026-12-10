@@ -94,15 +94,15 @@ td:first-child{font-weight:600}
 
 <!-- S2 problem 4-9.5 -->
 <div class="scene light" id="S2">
-  <h1 id="s2h" class="abs" style="left:70px;top:150px;font-size:70px;width:1500px">Don't let your AI <span style="color:var(--orange)">guess</span> the forecast.</h1>
-  <div class="abs card" id="s2a" style="left:70px;top:390px;width:820px;height:470px;padding:34px">
-    <div style="font-size:17px;font-weight:700;letter-spacing:2px;color:var(--mut)">AI ON ITS OWN</div>
+  <h1 id="s2h" class="abs" style="left:70px;top:150px;font-size:70px;width:1500px">From random web sources to <span style="color:var(--orange)">the Consensus.</span></h1>
+  <div class="abs card" id="s2a" style="left:70px;top:320px;width:820px;height:630px;padding:34px">
+    <div style="font-size:17px;font-weight:700;letter-spacing:2px;color:var(--mut)">AI ON ITS OWN · DRAWS FROM THE OPEN WEB</div>
     <div style="margin-top:22px;background:#f1f3f8;border-radius:14px;padding:18px 22px;font-size:22px;width:520px;margin-left:auto">What's Spain's real GDP growth forecast for 2027?</div>
-    <div style="margin-top:22px;font-size:26px;line-height:1.5">"Around <span class="ph">[X.X]%</span>, according to various sources."</div>
+    <div style="margin-top:22px;font-size:26px;line-height:1.5">"Around <span class="ph">[X.X]%</span>, based on various sources online."</div>
     <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
-      <span class="pill" style="border-color:#e3a3a3;color:#b13a3a">? Source unknown</span><span class="pill" style="border-color:#e3a3a3;color:#b13a3a">? Date unknown</span><span class="pill" style="border-color:#e3a3a3;color:#b13a3a">? Method unknown</span></div>
+      <span class="pill" style="border-color:#cfd5e3;color:#5a6580">Blog post</span><span class="pill" style="border-color:#cfd5e3;color:#5a6580">Forum thread</span><span class="pill" style="border-color:#cfd5e3;color:#5a6580">News snippet</span><span class="pill" style="border-color:#e3a3a3;color:#b13a3a">? Date unknown</span></div>
   </div>
-  <div class="abs card" id="s2b" style="left:960px;top:390px;width:890px;height:470px;padding:34px;border-color:var(--navy);border-width:2.5px">
+  <div class="abs card" id="s2b" style="left:960px;top:320px;width:890px;height:630px;padding:34px;border-color:var(--navy);border-width:2.5px">
     <div style="font-size:17px;font-weight:700;letter-spacing:2px;color:var(--orange)">AI + THE CONSENSUS FORECAST</div>
     <div style="margin-top:22px;background:#f1f3f8;border-radius:14px;padding:18px 22px;font-size:22px;width:520px;margin-left:auto">What's Spain's real GDP growth forecast for 2027?</div>
     <div style="margin-top:20px;display:flex;gap:30px;align-items:center">
@@ -259,7 +259,7 @@ function mkDots(host,r,dark){
 }
 function setDots(host,p){const c=[...host.querySelectorAll('.dp')];const max=Math.max(...c.map(e=>+e.dataset.o).filter(v=>v<900));
   c.forEach(e=>{const o=+e.dataset.o;const q=o>900?clamp((p-.85)/.15):clamp((p*1.25-o/max*.9)*6);e.style.opacity=q;});}
-mkDots($('#s1d'),15,true);mkDots($('#s2d'),9,false);mkDots($('#d5'),6.5,false);
+mkDots($('#s1d'),15,true);mkDots($('#s2d'),6.5,false);mkDots($('#d5'),6.5,false);
 
 const T=59;
 const scenes=[['S1',0,4.4],['S2',4,9.6],['S3',9.2,17.4],['S4',17,25.4],['S5',25,40.4],['S6',40,50.4],['S7',50,59.01]];
@@ -303,7 +303,7 @@ function render(t){
   $('#em').textContent=ty(EM,11.8,13.0,t);$('#pw').textContent='•'.repeat(Math.floor(clamp((t-13.0)/(0.7))*10));
   const con=seg(t,15.1,15.4);$('#b3c').style.opacity=1-con;$('#b3ok').style.opacity=con;$('#b3caps').style.opacity=seg(t,15.6,16.2);
   // S4
-  const tt=ty(TY,18.3,22.6,t);$('#ty4').innerHTML=tt+(t>18.2&&t<24&&Math.floor(t*2)%2===0?'<span style="border-left:2px solid #333;margin-left:1px"></span>':'');
+  const tt=ty(TY,18.3,23.0,t);$('#ty4').innerHTML=tt+(t>18.2&&t<24&&Math.floor(t*2)%2===0?'<span style="border-left:2px solid #333;margin-left:1px"></span>':'');
   // S5
   const u=t-25;
   const tcDone=t>26.3;$('#tct').textContent=tcDone?'Used FocusEconomics · Consensus Forecast':'Using FocusEconomics…';$('#tcd').style.background=tcDone?'#2ba35b':'var(--orange)';
@@ -332,9 +332,9 @@ function render(t){
   const rp=$('#rip');rp.style.opacity=0;
   for(const c of clicks){if(t>=c&&t<=c+.5){const q=seg(t,c,c+.5);const m=cur.style.transform.match(/translate\(([-\d.]+)px,([-\d.]+)px\)/);if(m){rp.style.transform=`translate(${m[1]}px,${m[2]}px) scale(${.4+q*1.4})`;rp.style.opacity=1-q;}}}
 }
-const TM=[[0,4,0,4],[4,7.5,4,9],[7.5,12,9.4,17],[12,16.5,17,25],[16.5,27,25,40],[27,34,40,50],[34,41,50,59]];
+const TM=[[0,4.5,0,4],[4.5,10,4,9],[10,16,9.4,17],[16,22,17,25],[22,35,25,40],[35,43.5,40,50],[43.5,51.5,50,59]];
 function tmap(n){for(const [a,b,c,d] of TM){if(n>=a&&n<=b)return c+(d-c)*(n-a)/(b-a);}return 59;}
 const render0=render;
-window.render=function(n){render0(tmap(n));$('#progf').style.width=(n/41*100)+'%';};
+window.render=function(n){render0(tmap(n));$('#progf').style.width=(n/51.5*100)+'%';};
 window.render(0);
 </script></body></html>
