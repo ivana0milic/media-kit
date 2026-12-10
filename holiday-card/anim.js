@@ -51,6 +51,10 @@ window.setT=function(t){
   const pulse=t>3.4?.5+.5*Math.sin((t-3.4)/D*6.2832*2):.5;
   const k=g*(.75+.45*pulse);
   digits.style.filter=`drop-shadow(0 0 ${6*k}px rgba(255,235,170,${.95*k})) drop-shadow(0 0 ${22*k}px rgba(240,200,110,${.7*k})) drop-shadow(0 0 ${60*k}px rgba(217,180,95,${.45*k}))`;
+  const gl=document.getElementById('globe');
+  if(gl){const R=parseFloat(gl.dataset.r),th=.5+u*Math.PI/2;
+    gl.style.opacity=(.2*cl((t-1.4)/1.4)).toFixed(3);
+    gl.querySelectorAll('.mer').forEach((e,i)=>e.setAttribute('rx',(R*Math.abs(Math.cos(th+i*Math.PI/4))).toFixed(1)));}
   for(const f of fade){const p=eo(cl((t-f.t)/.9));f.e.style.opacity=p;f.e.style.transform=`translateY(${(1-p)*28}px)`}
 };
 window.setT(0);
