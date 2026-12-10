@@ -238,7 +238,7 @@ td:first-child{font-weight:600}
 <div class="scene light" id="S6b">
   <div class="abs" id="u0" style="left:70px;top:130px;width:1700px">
     <div class="kicker">In your work</div>
-    <h1 style="font-size:62px;margin-top:14px">The work you already do, <span style="color:var(--orange)">on better numbers.</span></h1>
+    <h1 style="font-size:58px;margin-top:14px">The work you already do, <span style="color:var(--orange)">on numbers you can stand behind.</span></h1>
   </div>
   <div class="abs" style="left:70px;top:310px;display:flex;gap:24px">
     <div class="card uc" id="u1"><div class="role">FP&amp;A</div><div class="q">“Update our 2027 budget assumptions.”</div><div class="out">Spreadsheet</div>
@@ -305,7 +305,7 @@ function mkDots(host,r,dark){
 }
 function setDots(host,p){const c=[...host.querySelectorAll('.dp')];const max=Math.max(...c.map(e=>+e.dataset.o).filter(v=>v<900));
   c.forEach(e=>{const o=+e.dataset.o;const q=o>900?clamp((p-.85)/.15):clamp((p*1.25-o/max*.9)*6);e.style.opacity=q;});}
-mkDots($('#s1d'),15,true);mkDots($('#u4d'),3.6,false);mkDots($('#s2d'),5.2,false);mkDots($('#d5'),6.5,false);
+mkDots($('#s1d'),15,true);mkDots($('#u4d'),3.0,false);mkDots($('#s2d'),5.2,false);mkDots($('#d5'),6.5,false);
 
 
 function setup(){
@@ -394,9 +394,9 @@ function render(t){
   const rp=$('#rip');rp.style.opacity=0;
   for(const c of clicks){if(t>=c&&t<=c+.5){const q=seg(t,c,c+.5);const m=cur.style.transform.match(/translate\(([-\d.]+)px,([-\d.]+)px\)/);if(m){rp.style.transform=`translate(${m[1]}px,${m[2]}px) scale(${.4+q*1.4})`;rp.style.opacity=1-q;}}}
 }
-const TM=[[0,5,0,4],[5,13,4,9],[13,19,9.4,17],[19,25,17,25],[25,37,25,40],[37,45,40,50],[45,54,50,59],[54,61,59,68]];
+const TM=[[0,5,0,4],[5,17,4,9],[17,23,9.4,17],[23,29,17,25],[29,41,25,40],[41,49,40,50],[49,58,50,59],[58,65,59,68]];
 function tmap(n){for(const [a,b,c,d] of TM){if(n>=a&&n<=b)return c+(d-c)*(n-a)/(b-a);}return 68;}
 const render0=render;
-window.render=function(n){render0(tmap(n));$('#progf').style.width=(n/61*100)+'%';};
+window.render=function(n){render0(tmap(n));$('#progf').style.width=(n/65*100)+'%';};
 window.render(0);
 </script></body></html>
