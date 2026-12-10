@@ -80,8 +80,9 @@ td:first-child{font-weight:600}
 .sfoot i{width:32px;height:32px;border-radius:50%;background:#c3c9d8;display:block;font-style:normal;text-align:center;line-height:32px;font-weight:700;color:#fff;font-size:14px}
 .note{font-size:13px;color:#8a8f9c;text-align:center;margin-top:10px}
 .mini{font-size:14px;border:1.5px solid var(--line);border-radius:8px;padding:5px 12px;margin-left:8px;background:#fff;font-weight:600;color:#44506d}
-.uc{width:420px;height:560px;padding:26px 26px 22px}.uc .role{display:inline-block;font-size:15px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);border:1.5px solid #f0c9a5;border-radius:20px;padding:5px 14px}.uc .q{font-size:26px;font-weight:700;line-height:1.3;margin-top:18px;min-height:104px}.uc .out{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);font-weight:700;margin-top:6px}.uc .art{margin-top:10px;background:#f7f9fd;border:1.5px solid var(--line);border-radius:10px;padding:8px;min-height:260px}
+.uc{width:420px;height:560px;padding:26px 26px 22px}.uc .role{display:inline-block;font-size:15px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);border:1.5px solid #f0c9a5;border-radius:20px;padding:5px 14px}.uc .q{font-size:26px;font-weight:700;line-height:1.3;margin-top:18px;min-height:104px}.uc .uses{font-size:15px;color:#44506d;line-height:1.4;margin-top:-6px;min-height:42px}.uc .uses b{color:var(--orange);letter-spacing:1px;text-transform:uppercase;font-size:12px;margin-right:6px}.uc .out{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);font-weight:700;margin-top:6px}.uc .art{margin-top:10px;background:#f7f9fd;border:1.5px solid var(--line);border-radius:10px;padding:8px;min-height:225px}
 .rk{display:flex;gap:14px;align-items:center;font-size:23px;font-weight:600;padding:9px 0}.rk .x{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex:none}.rk.bad .x{background:#fbe4e4;color:#b13a3a}.rk.ok .x{background:#dff3e7;color:#1f7a45}.rk.bad{color:#4a5472}
+#u4d svg{height:120px;width:auto!important;display:block;margin:0 auto}
 #s2d svg{height:200px;width:auto!important;display:block;margin:0 auto}
 .det b{display:inline-block;width:82px;color:#44506d}
 </style></head>
@@ -102,7 +103,7 @@ td:first-child{font-weight:600}
   <div class="abs" style="left:70px;top:210px;width:1100px">
     <div class="kicker" id="s1k" style="color:#f09a56">Product demo</div>
     <h1 id="s1h" style="font-size:90px;margin-top:22px">Your AI, now with the <span class="blue">forecasts of 1,200+ economists.</span></h1>
-    <div id="s1s" style="font-size:30px;line-height:1.4;margin-top:34px;max-width:880px;color:rgba(255,255,255,.86)">Build budgets, briefings, scenarios and reports from the <b>Consensus Forecast</b>. Sourced, dated and ready to rerun.</div>
+    <div id="s1s" style="font-size:30px;line-height:1.4;margin-top:34px;max-width:880px;color:rgba(255,255,255,.86)">Budgets, briefings, scenarios and reports all start with a forecast of the economy. Now your AI can use the <b>Consensus Forecast</b> for it.</div>
     <div id="s1c" style="margin-top:40px;display:flex;gap:16px;align-items:center"><span style="font-size:22px;color:rgba(255,255,255,.7)">Works with</span><span class="chip"><i></i>Claude</span><span class="chip"><i></i>ChatGPT</span></div>
   </div>
   <div class="abs" id="s1d" style="left:1130px;top:300px;width:720px"></div>
@@ -238,25 +239,25 @@ td:first-child{font-weight:600}
 <div class="scene light" id="S6b">
   <div class="abs" id="u0" style="left:70px;top:130px;width:1700px">
     <div class="kicker">In your work</div>
-    <h1 style="font-size:58px;margin-top:14px">Your usual work, <span style="color:var(--orange)">with forecasts you can trust.</span></h1>
+    <h1 style="font-size:58px;margin-top:14px">Every one starts with an <span style="color:var(--orange)">economic forecast.</span></h1>
   </div>
   <div class="abs" style="left:70px;top:310px;display:flex;gap:24px">
-    <div class="card uc" id="u1"><div class="role">FP&amp;A</div><div class="q">“Update our 2027 budget assumptions.”</div><div class="out">Spreadsheet</div>
+    <div class="card uc" id="u1"><div class="role">FP&amp;A</div><div class="q">“Update our 2027 budget assumptions.”</div><div class="uses"><b>Needs</b>GDP, inflation and exchange-rate forecasts</div><div class="out">Spreadsheet</div>
       <div class="art"><table style="font-size:14px"><tr><th style="padding:6px 8px">Market</th><th style="padding:6px 8px">Consensus</th><th style="padding:6px 8px">Low</th><th style="padding:6px 8px">High</th></tr>
       <tr><td style="font-size:15px;padding:8px">Spain</td><td style="font-size:15px;padding:8px"><span class="ph">[X.X]%</span></td><td style="font-size:15px;padding:8px"><span class="ph">[A]%</span></td><td style="font-size:15px;padding:8px"><span class="ph">[B]%</span></td></tr>
       <tr><td style="font-size:15px;padding:8px">Mexico</td><td style="font-size:15px;padding:8px"><span class="ph">[X.X]%</span></td><td style="font-size:15px;padding:8px"><span class="ph">[A]%</span></td><td style="font-size:15px;padding:8px"><span class="ph">[B]%</span></td></tr>
       <tr><td style="font-size:15px;padding:8px">Brazil</td><td style="font-size:15px;padding:8px"><span class="ph">[X.X]%</span></td><td style="font-size:15px;padding:8px"><span class="ph">[A]%</span></td><td style="font-size:15px;padding:8px"><span class="ph">[B]%</span></td></tr></table></div></div>
-    <div class="card uc" id="u2"><div class="role">Strategy</div><div class="q">“Brief me on Mexico before Monday’s meeting.”</div><div class="out">Briefing note</div>
+    <div class="card uc" id="u2"><div class="role">Strategy</div><div class="q">“Brief me on Mexico before Monday’s meeting.”</div><div class="uses"><b>Needs</b>The latest growth and inflation outlook</div><div class="out">Briefing note</div>
       <div class="art" style="padding:18px 20px"><div style="font-weight:800;font-size:18px">Mexico · outlook briefing</div>
       <div style="font-size:14px;line-height:1.55;margin-top:10px;color:#2c3a5e">• Real GDP growth, 2027: <span class="ph">[X.X]%</span> Consensus, range <span class="ph">[A]%</span> to <span class="ph">[B]%</span><br>• Inflation, 2027: <span class="ph">[X.X]%</span><br>• Key risk: <span class="ph">[text]</span></div>
       <div style="font-size:12px;color:var(--mut);margin-top:12px">Source: FocusEconomics Consensus Forecast, <span class="ph">[Mon YYYY]</span></div></div></div>
-    <div class="card uc" id="u3"><div class="role">Risk</div><div class="q">“Check our plan against the low case.”</div><div class="out">Scenario view</div>
+    <div class="card uc" id="u3"><div class="role">Risk</div><div class="q">“Check our plan against the low case.”</div><div class="uses"><b>Needs</b>Low, Consensus and high forecasts</div><div class="out">Scenario view</div>
       <div class="art" style="padding:20px">
         <div style="font-size:13px;color:var(--mut)">Brazil · real GDP growth, 2027</div>
         <div style="margin-top:14px;font-size:14px">Downside <span class="ph">[A]%</span><div style="height:16px;width:55%;background:#9db1d6;border-radius:4px;margin-top:5px"></div></div>
         <div style="margin-top:14px;font-size:14px">Base (Consensus) <span class="ph">[X.X]%</span><div style="height:16px;width:76%;background:var(--orange);border-radius:4px;margin-top:5px"></div></div>
         <div style="margin-top:14px;font-size:14px">Upside <span class="ph">[B]%</span><div style="height:16px;width:96%;background:#1f3d82;border-radius:4px;margin-top:5px"></div></div></div></div>
-    <div class="card uc" id="u4"><div class="role">Leadership</div><div class="q">“Add a macro outlook slide to the board paper.”</div><div class="out">Slide</div>
+    <div class="card uc" id="u4"><div class="role">Leadership</div><div class="q">“Add a macro outlook slide to the board paper.”</div><div class="uses"><b>Needs</b>A forecast with its source and date</div><div class="out">Slide</div>
       <div class="art" style="padding:0;overflow:hidden"><div style="background:var(--navy);color:#fff;padding:12px 16px;font-weight:700;font-size:16px">Macro outlook, 2027</div>
       <div style="padding:10px 16px"><div id="u4d"></div><div style="font-size:12px;color:var(--mut);margin-top:6px">Spain · real GDP growth · <span class="ph">[X.X]%</span> Consensus</div>
       <div style="font-size:11px;color:var(--mut);margin-top:6px">Source: FocusEconomics Consensus Forecast, <span class="ph">[Mon YYYY]</span></div></div></div></div>
@@ -272,7 +273,7 @@ td:first-child{font-weight:600}
       <div><div style="font-size:84px;font-weight:800;color:var(--orange);line-height:1;letter-spacing:-2px">Rerunnable.</div><div style="font-size:22px;color:rgba(255,255,255,.7);margin-top:8px">Update in one click after each survey</div></div>
     </div>
     <h1 id="e2" style="font-size:150px;margin-top:70px">Consensus <span class="blue">AI.</span></h1>
-    <div id="e3" style="font-size:32px;margin-top:26px;color:rgba(255,255,255,.88)">Budgets, briefings, scenarios, reports. From one reliable source.</div>
+    <div id="e3" style="font-size:32px;margin-top:26px;color:rgba(255,255,255,.88)">The economic forecast behind every budget, briefing and report.</div>
     <div id="e4" style="margin-top:44px;display:flex;gap:18px;align-items:center"><span style="font-size:22px;color:rgba(255,255,255,.7)">Works with</span><span class="chip"><i></i>Claude</span><span class="chip"><i></i>ChatGPT</span>
       <div class="btn" style="margin-left:40px;background:var(--orange);color:#fff;font-size:24px;padding:16px 36px">Book a demo →</div></div>
   </div>
@@ -305,7 +306,7 @@ function mkDots(host,r,dark){
 }
 function setDots(host,p){const c=[...host.querySelectorAll('.dp')];const max=Math.max(...c.map(e=>+e.dataset.o).filter(v=>v<900));
   c.forEach(e=>{const o=+e.dataset.o;const q=o>900?clamp((p-.85)/.15):clamp((p*1.25-o/max*.9)*6);e.style.opacity=q;});}
-mkDots($('#s1d'),15,true);mkDots($('#u4d'),3.0,false);mkDots($('#s2d'),5.2,false);mkDots($('#d5'),6.5,false);
+mkDots($('#s1d'),15,true);mkDots($('#u4d'),2.3,false);mkDots($('#s2d'),5.2,false);mkDots($('#d5'),6.5,false);
 
 
 function setup(){
@@ -322,7 +323,7 @@ setup();
 const SX="I'll pull the latest Consensus Forecasts and build the table.";
 const T=59;
 const scenes=[['S1',0,4.4],['S2',4,9.6],['S3',9.2,17.4],['S4',17,25.4],['S5',25,40.4],['S6',40,50.4],['S6b',50,59.4],['S7',59,68.01]];
-const caps=[[9.8,16.8,'<b>Connect once.</b> Sign in with FocusEconomics.'],[17.8,24.8,'Just <b>ask in your own words.</b>'],[27.5,39.6,'Every row <b>sourced and dated.</b>'],[41,49.6,'New survey? <b>Rerun in one click.</b>'],[51,58.8,'<b>One connection.</b> Budgets, briefings, scenarios, board papers.']];
+const caps=[[9.8,16.8,'<b>Connect once.</b> Sign in with FocusEconomics.'],[17.8,24.8,'Just <b>ask in your own words.</b>'],[27.5,39.6,'Every row <b>sourced and dated.</b>'],[41,49.6,'New survey? <b>Rerun in one click.</b>'],[51,58.8,'The Consensus Forecast gives <b>each one reliable assumptions.</b>']];
 
 /* cursor keyframes: [t, selector, dx, dy, alpha] */
 const K=[[9.4,'#b3c',160,120,0],[9.8,'#b3c',120,80,1],[10.7,'#b3c',0,0,1],
