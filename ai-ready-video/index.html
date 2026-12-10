@@ -123,7 +123,7 @@ td:first-child{font-weight:600}
     <div id="s2d" style="margin-top:10px;height:200px"></div>
     <div style="margin-top:16px"><div class="rk ok" id="rr1"><span class="x">✓</span>1,200+ economists, one combined view</div><div class="rk ok" id="rr2"><span class="x">✓</span>Outliers don't drive the number</div><div class="rk ok" id="rr3"><span class="x">✓</span>Every figure sourced and dated</div><div class="rk ok" id="rr4"><span class="x">✓</span>Traceable, so you can defend it</div></div>
   </div>
-  <div class="abs" id="s2x" style="left:0;right:0;top:895px;text-align:center;font-size:34px;font-weight:700">The risk isn't a wrong answer. It's an answer <span style="color:var(--orange)">you can't verify.</span></div>
+  <div class="abs" id="s2x" style="left:0;right:0;top:895px;text-align:center;font-size:34px;font-weight:700">A wrong answer is a risk. So is <span style="color:var(--orange)">an answer you can't verify.</span></div>
 </div>
 
 <!-- S3 connect 9-17 -->
@@ -238,7 +238,7 @@ td:first-child{font-weight:600}
 <div class="scene light" id="S6b">
   <div class="abs" id="u0" style="left:70px;top:130px;width:1700px">
     <div class="kicker">In your work</div>
-    <h1 style="font-size:62px;margin-top:14px">Wherever the number goes, <span style="color:var(--orange)">the source goes with it.</span></h1>
+    <h1 style="font-size:62px;margin-top:14px">The work you already do, <span style="color:var(--orange)">on better numbers.</span></h1>
   </div>
   <div class="abs" style="left:70px;top:310px;display:flex;gap:24px">
     <div class="card uc" id="u1"><div class="role">FP&amp;A</div><div class="q">“Update our 2027 budget assumptions.”</div><div class="out">Spreadsheet</div>
@@ -338,7 +338,7 @@ function render(t){
   // scene opacities (crossfade)
   scenes.forEach(([id,a,b])=>{const e=$('#'+id);let o=0;if(t>=a&&t<=b){o=Math.min(seg(t,a,a+.4),1-seg(t,b-.4,b));if(a===0)o=Math.min(1,1-seg(t,b-.4,b));if(b>60)o=seg(t,a,a+.4);}e.style.opacity=o;e.style.zIndex=scenes.findIndex(x=>x[0]===id)+1;});
   // chrome colour: dark scenes
-  const dark=(t<4)||(t>=59);
+  const dark=(t<4.25)||(t>=59.2);
   $('#mark').style.color=dark?'#fff':'#13234b';$('#logoN').style.display=dark?'none':'block';$('#logoW').style.display=dark?'block':'none';
   $('#illus').className=dark?'dark-illus':'';$('#illus').style.color=dark?'rgba(255,255,255,.5)':'#6b7794';
   $('#progf').style.width=(t/T*100)+'%';
@@ -394,9 +394,9 @@ function render(t){
   const rp=$('#rip');rp.style.opacity=0;
   for(const c of clicks){if(t>=c&&t<=c+.5){const q=seg(t,c,c+.5);const m=cur.style.transform.match(/translate\(([-\d.]+)px,([-\d.]+)px\)/);if(m){rp.style.transform=`translate(${m[1]}px,${m[2]}px) scale(${.4+q*1.4})`;rp.style.opacity=1-q;}}}
 }
-const TM=[[0,4.5,0,4],[4.5,12.5,4,9],[12.5,18.5,9.4,17],[18.5,24.5,17,25],[24.5,36.5,25,40],[36.5,44.5,40,50],[44.5,53.5,50,59],[53.5,60.5,59,68]];
+const TM=[[0,5,0,4],[5,13,4,9],[13,19,9.4,17],[19,25,17,25],[25,37,25,40],[37,45,40,50],[45,54,50,59],[54,61,59,68]];
 function tmap(n){for(const [a,b,c,d] of TM){if(n>=a&&n<=b)return c+(d-c)*(n-a)/(b-a);}return 68;}
 const render0=render;
-window.render=function(n){render0(tmap(n));$('#progf').style.width=(n/60.5*100)+'%';};
+window.render=function(n){render0(tmap(n));$('#progf').style.width=(n/61*100)+'%';};
 window.render(0);
 </script></body></html>
