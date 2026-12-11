@@ -1,7 +1,9 @@
 # AI Ready demo video: revision brief
 
 **For:** Design intern (and the Claude assistant they work with)
+
 **Reference video:** `AI-Ready_a-normal-day_demo_V17_65s_1920x1080.mp4`
+
 **Reference source:** `index.html` (open in a browser; it is the exact build of the reference video) and the `assets/` folder (logo files)
 
 This brief explains how to rebuild the "A normal day with AI Ready" demo so it matches the reference video. Match the **copy, structure, pacing and realism**. Use your own tools and craft. Where the reference video and this brief disagree, **this brief's copy is final**.
