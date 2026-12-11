@@ -16,7 +16,7 @@ Same formats and folder structure as the 9 Dec package, rebuilt with the final c
 
 ## To confirm before external use
 1. "1,200+" as the count behind the average, and the claim that the Consensus is that average.
-2. "Sourced and dated" and the "one wrong forecast is balanced by many others" wording.
+2. "Sourced and dated" and the "many experts, not one opinion" wording.
 3. Which indicators (GDP, inflation, exchange rate) the connector returns.
 4. "Works with Claude / ChatGPT" and the recreated interface: brand and legal approval.
 5. Call to action: "Book a demo" or early-access waitlist.
