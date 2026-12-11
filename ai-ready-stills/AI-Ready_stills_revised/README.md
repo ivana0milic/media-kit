@@ -4,7 +4,7 @@ Same formats and folder structure as the 9 Dec package, rebuilt with the final c
 
 ## What changed
 - **One message, no Route A / Route B.** The "Build with the consensus" and "One source, many builds" lines are gone. Headline: "Your AI, now with the forecasts of 1,200+ economists." Carousel and ad: "Not just any source. The Consensus."
-- **Value first.** The Consensus Forecast is stated as the average of 1,200+ expert forecasts. One wrong forecast is balanced by many others.
+- **Value first.** The Consensus Forecast is stated as the average of 1,200+ expert forecasts. Many experts, not one opinion.
 - **Open-web source vs the Consensus** comparison on LinkedIn, carousel, ad and sales cover.
 - **Quality of the output** instead of tool placement: four outputs (FP&A, Strategy, Risk, Leadership), each Sourced, Dated, Rerunnable.
 - **More realism:** a recreated Claude-style window (browser chrome, prompt, FocusEconomics tool-call chip, reply, table with Copy and Export .xlsx, composer bar). No official Claude or ChatGPT logos.
