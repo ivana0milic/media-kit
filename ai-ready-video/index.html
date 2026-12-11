@@ -84,6 +84,7 @@ td:first-child{font-weight:600}
 .rk{display:flex;gap:14px;align-items:center;font-size:23px;font-weight:600;padding:9px 0}.rk .x{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex:none}.rk.bad .x{background:#fbe4e4;color:#b13a3a}.rk.ok .x{background:#dff3e7;color:#1f7a45}.rk.bad{color:#4a5472}
 #u4d svg{height:120px;width:auto!important;display:block;margin:0 auto}
 #s2d svg{height:200px;width:auto!important;display:block;margin:0 auto}
+.qual{display:flex;gap:8px;margin-top:14px}.qual span{font-size:13px;font-weight:700;color:#1f7a45;background:#dff3e7;border-radius:14px;padding:5px 11px}
 .det b{display:inline-block;width:82px;color:#44506d}
 </style></head>
 <body><div id="stage">
@@ -238,8 +239,8 @@ td:first-child{font-weight:600}
 <!-- S6b practical uses -->
 <div class="scene light" id="S6b">
   <div class="abs" id="u0" style="left:70px;top:130px;width:1700px">
-    <div class="kicker">In your work</div>
-    <h1 style="font-size:58px;margin-top:14px">One forecast can be wrong. <span style="color:var(--orange)">The average of 1,200+ is safer.</span></h1>
+    <div class="kicker">What you get</div>
+    <h1 style="font-size:58px;margin-top:14px">Outputs built on <span style="color:var(--orange)">the average of 1,200+ expert forecasts.</span></h1>
   </div>
   <div class="abs" style="left:70px;top:310px;display:flex;gap:24px">
     <div class="card uc" id="u1"><div class="role">FP&amp;A</div><div class="q">“Update our 2027 budget assumptions.”</div><div class="uses"><b>Needs</b>GDP, inflation and exchange-rate forecasts</div><div class="out">Spreadsheet</div>
@@ -310,6 +311,7 @@ mkDots($('#s1d'),15,true);mkDots($('#u4d'),2.3,false);mkDots($('#s2d'),5.2,false
 
 
 function setup(){
+  $$('.uc').forEach(c=>c.insertAdjacentHTML('beforeend','<div class="qual"><span>✓ Sourced</span><span>✓ Dated</span><span>✓ Rerunnable</span></div>'));
   $$('.win').forEach(w=>{
     const c=w.querySelector('.chrome'),url=c.querySelector('.url').textContent;
     const cl=w.classList.contains('claude');
@@ -323,7 +325,7 @@ setup();
 const SX="I'll pull the latest Consensus Forecasts and build the table.";
 const T=59;
 const scenes=[['S1',0,4.4],['S2',4,9.6],['S3',9.2,17.4],['S4',17,25.4],['S5',25,40.4],['S6',40,50.4],['S6b',50,59.4],['S7',59,68.01]];
-const caps=[[9.8,16.8,'<b>Connect once.</b> Sign in with FocusEconomics.'],[17.8,24.8,'Just <b>ask in your own words.</b>'],[27.5,39.6,'Every row <b>sourced and dated.</b>'],[41,49.6,'New survey? <b>Rerun in one click.</b>'],[51,58.8,'Each one is built on <b>the average of 1,200+ expert forecasts.</b>']];
+const caps=[[9.8,16.8,'<b>Connect once.</b> Sign in with FocusEconomics.'],[17.8,24.8,'Just <b>ask in your own words.</b>'],[27.5,39.6,'Every row <b>sourced and dated.</b>'],[41,49.6,'New survey? <b>Rerun in one click.</b>'],[51,58.8,'Every output is <b>sourced, dated and ready to rerun.</b>']];
 
 /* cursor keyframes: [t, selector, dx, dy, alpha] */
 const K=[[9.4,'#b3c',160,120,0],[9.8,'#b3c',120,80,1],[10.7,'#b3c',0,0,1],
