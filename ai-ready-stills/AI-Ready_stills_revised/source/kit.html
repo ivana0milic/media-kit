@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>AI Ready stills kit</title>
+<style>
+:root{--navy:#13234b;--orange:#e8792b;--blue:#45aae6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,'Segoe UI',Arial,sans-serif;overflow:hidden}
+body.light{--ink:#13234b;--mut:#5f6c8a;--line:#d9deea;--card:#fff;--bgc:linear-gradient(135deg,#f7f9fd,#e4eaf4);--hl:#13234b;--acc:#2b5a9c;--soft:#eef2f8;--dot:#1f3d82;--dotmut:#9aa6c4}
+body.dark{--ink:#fff;--mut:#aab6d3;--line:rgba(255,255,255,.18);--card:#14284f;--bgc:linear-gradient(135deg,#16306a,#0a1630);--hl:#fff;--acc:#7cc4f0;--soft:rgba(255,255,255,.07);--dot:#7cc4f0;--dotmut:rgba(255,255,255,.5)}
+#cv{position:relative;overflow:hidden;background:var(--bgc);color:var(--ink)}
+.abs{position:absolute}
+.ph{background:rgba(232,121,43,.14);border-radius:6px;padding:0 .18em}
+body.dark .ph{background:rgba(232,121,43,.28)}
+h1,.h{font-weight:800;letter-spacing:-.02em;line-height:1.06;color:var(--hl)}
+h1 em,.h em{font-style:normal;color:var(--acc)}
+body.dark h1 em,body.dark .h em{color:#7cc4f0}
+.kick{font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.sub{color:var(--ink);line-height:1.35}
+.mut{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:.5em;background:var(--orange);color:#fff;font-weight:800;border-radius:.3em;padding:.7em 1.3em}
+.pill{display:inline-flex;align-items:center;gap:.5em;border:1.5px solid var(--line);border-radius:99px;padding:.3em .9em;font-weight:600;background:var(--soft)}
+.pill i{width:.6em;height:.6em;border-radius:50%;background:var(--orange)}
+/* window (natural size 1000x820), theme-independent palette via .w classes */
+.win{position:absolute;left:0;top:0;width:1000px;height:900px;transform-origin:0 0;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(10,22,48,.28),0 0 0 1px rgba(19,35,75,.12);font-family:Inter,sans-serif}
+.win.lt{--wb:#f6f2ea;--wc:#fffdf9;--wl:#e6dfd1;--wt:#2b2a27;--wm:#7a7468;--wu:#ece5d6;--wa:#c96442;--wi:#efe9dd;--wd:#1f3d82}
+.win.dk{--wb:#262624;--wc:#30302e;--wl:#444441;--wt:#f1efe9;--wm:#a9a69c;--wu:#3a3936;--wa:#e0825f;--wi:#1f1e1d;--wd:#7cc4f0}
+.win{background:var(--wb);color:var(--wt)}
+.win .bar{height:52px;background:var(--wi);border-bottom:1px solid var(--wl);display:flex;align-items:center;padding:0 18px;gap:9px}
+.win .bar i{width:13px;height:13px;border-radius:50%;background:#d4cdbd;display:block}
+.win.dk .bar i{background:#555}
+.win .url{margin:0 auto;width:420px;height:32px;border-radius:16px;background:var(--wb);border:1px solid var(--wl);font-size:15px;color:var(--wm);display:flex;align-items:center;justify-content:center;gap:8px}
+.win .ttl{height:46px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--wm);font-weight:500}
+.win .ub{margin:6px 40px 0 150px;background:var(--wu);border-radius:18px;padding:16px 22px;font-size:20px;line-height:1.38}
+.win .chip{margin:16px 40px 0;display:inline-flex;align-items:center;gap:12px;border:1px solid var(--wl);background:var(--wc);border-radius:12px;padding:11px 16px;font-size:16px;color:var(--wm)}
+.win .chip b{color:var(--wt)}
+.win .chip .ok{width:20px;height:20px;border-radius:50%;background:#3f9a6b;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.win .chip .sp{width:18px;height:18px;border-radius:50%;border:3px solid var(--wl);border-top-color:var(--wa)}
+.win .as{margin:14px 40px 0;font-size:19px;line-height:1.4}
+.win .art{margin:14px 40px 0;border:1px solid var(--wl);background:var(--wc);border-radius:14px;overflow:hidden}
+.win .ah{display:flex;align-items:center;padding:11px 18px;border-bottom:1px solid var(--wl);font-weight:700;font-size:17px;gap:10px}
+.win .ah .b{margin-left:auto;font-size:14px;font-weight:600;border:1px solid var(--wl);border-radius:8px;padding:5px 12px;color:var(--wm)}
+.win .ah .b+.b{margin-left:0}
+.win table{width:100%;border-collapse:collapse;font-size:17px}
+.win th{font-weight:600;color:var(--wm);font-size:14px;text-align:left;padding:9px 18px;border-bottom:1px solid var(--wl)}
+.win td{padding:9px 18px;border-bottom:1px solid var(--wl)}
+.win tr:last-child td{border-bottom:0}
+.win td.c{font-weight:800}
+.win .src{padding:9px 18px;border-top:1px solid var(--wl);font-size:14px;color:var(--wm);display:flex;gap:8px;align-items:center}
+.win .comp{position:absolute;left:40px;right:40px;bottom:22px;height:62px;border:1px solid var(--wl);background:var(--wc);border-radius:20px;display:flex;align-items:center;padding:0 22px;font-size:19px;color:var(--wm)}
+.win .comp .sd{margin-left:auto;width:36px;height:36px;border-radius:50%;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.win .cur{display:inline-block;width:2px;height:1em;background:var(--wa);vertical-align:-2px;margin-left:2px}
+.win .skel{height:12px;border-radius:6px;background:var(--wl);display:inline-block;width:70px;opacity:.8}
+.win .dp{display:flex;align-items:center;gap:24px;padding:10px 18px}
+.win .dp .n{font-size:48px;font-weight:800;line-height:1;color:var(--wt)}
+.win .dp small{display:block;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--orange);margin-bottom:6px}
+/* generic cards */
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px}
+body.light .card{box-shadow:0 10px 30px rgba(19,35,75,.08)}
+.row{display:flex;align-items:center}
+</style></head>
+<body><div id="cv"></div>
+<script>
+const q=new URLSearchParams(location.search);
+const F=q.get('f'),T=q.get('t')||'light';
+document.body.className=T;const dark=T==='dark';
+const LOGO=`../ai-ready-video/assets/focuseconomics-logo-${dark?'white':'navy'}.png`;
+const logo=h=>`<img src="${LOGO}" style="height:${h}px;display:block">`;
+const mark=(s)=>`<div class="row" style="gap:${s*.28}px;font-weight:800;font-size:${s}px;color:var(--hl);letter-spacing:-.01em"><svg width="${s*1.5}" height="${s*.8}" viewBox="0 0 60 32"><path d="M2 3v26M2 16h16M58 3v26M58 16h-16" stroke="${dark?'#fff':'#13234b'}" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="16" r="9" fill="#e8792b"/></svg>AI Ready</div>`;
+const H=[1,1,3,2,5,8,6,7,4,3,2,1,2,0,1];
+function dots(r,dk,labels=true,lbl=1,hpx=0){const gap=r*2.5,w=H.length*gap+r*2,mh=8,pad=labels?r*9:r*3.6,h=mh*gap+r*3+pad,base=h-pad;
+ let s=`<svg viewBox="0 0 ${w} ${h}" ${hpx?`height="${hpx}" style="display:block;margin:0 auto"`:`width="100%" style="display:block"`}>`;
+ H.forEach((c,i)=>{for(let k=0;k<c;k++)s+=`<circle cx="${r+gap*i+r}" cy="${base-r-k*gap}" r="${r}" fill="${dk?'#7cc4f0':'#1f3d82'}"/>`});
+ const mx=r*2+gap*6.2,mc=dk?'rgba(255,255,255,.7)':'#6b7794';
+ s+=`<line x1="${r}" x2="${w-r}" y1="${base+r*2.2}" y2="${base+r*2.2}" stroke="${dk?'rgba(255,255,255,.5)':'#9aa6c4'}" stroke-width="${Math.max(2,r*.4)}"/><circle cx="${mx}" cy="${base+r*2.2}" r="${r*1.35}" fill="#e8792b"/>`;
+ if(labels){const fs=r*1.7*lbl;s+=`<text x="${r}" y="${base+r*5.6}" font-size="${fs}" fill="${mc}" font-family="Inter">Low [A]%</text><text x="${w-r}" y="${base+r*5.6}" text-anchor="end" font-size="${fs}" fill="${mc}" font-family="Inter">High [B]%</text><text x="${mx}" y="${base+r*5.6+fs*1.25}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#e8792b" font-family="Inter">Consensus</text>`}
+ return s+'</svg>'}
+const PH=t=>`<span class="ph">${t}</span>`;
+const PROMPT='Build our 2027 budget assumptions for Spain, Mexico, Brazil and Germany. Save it as a template so we can rerun it.';
+/* window: stage = ask | build | result ; natural 1000x820 */
+function win(stage,k=1,x=0,y=0,extra=''){
+ const wt=dark?'dk':'lt';
+ const row=(m,full)=>`<tr><td>${m}</td>${full?`<td class="c">${PH('[X.X]%')}</td><td>${PH('[A]%')}</td><td>${PH('[B]%')}</td><td>${PH('[Mon YYYY]')}</td>`:`<td class="c">${PH('[X.X]%')}</td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel" style="width:90px"></span></td>`}</tr>`;
+ let body='';
+ if(stage==='ask'){
+  body=`<div class="ttl" style="height:60px"></div><div style="text-align:center;margin-top:150px;font-family:Georgia,serif;font-size:44px;color:var(--wt)">What should we build today?</div>
+  <div class="abs" style="left:40px;right:40px;top:350px;border:1px solid var(--wl);background:var(--wc);border-radius:22px;padding:24px 26px;font-size:23px;line-height:1.4;height:200px">${PROMPT}<span class="cur"></span><div class="abs" style="left:26px;bottom:20px;font-size:16px;color:var(--wm);display:flex;gap:10px"><span style="border:1px solid var(--wl);border-radius:8px;padding:4px 10px">+</span><span style="border:1px solid var(--wl);border-radius:8px;padding:4px 12px">FocusEconomics ✓</span></div><div class="abs sd" style="right:20px;bottom:18px;width:42px;height:42px;border-radius:50%;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">↑</div></div>`;
+ }else{
+  const res=stage==='result';
+  body=`<div class="ttl">2027 budget assumptions</div>
+  <div class="ub">${PROMPT}</div>
+  <div class="chip">${res?'<span class="ok">✓</span>':'<span class="sp"></span>'}<span><b>FocusEconomics</b> · Consensus Forecast · ${res?'4 markets returned':'getting 4 markets…'}</span></div>
+  <div class="as">${res?'Here are the 2027 assumptions. Every row uses the Consensus Forecast and shows its report date.':'Pulling the latest Consensus Forecast and building the table<span class="cur"></span>'}</div>
+  <div class="art"><div class="dp" style="border-bottom:1px solid var(--wl)"><div><small>CONSENSUS</small><div class="n">${PH('[X.X]%')}</div><div style="font-size:14px;color:var(--wm);margin-top:8px">Spain · Real GDP growth, 2027<br>${PH('[N]')} forecasters</div></div><div style="flex:1">${dots(3.7,dark,true,1.3,190)}</div></div>
+  <div class="ah">Budget assumptions<span class="b">Copy</span><span class="b">Export .xlsx</span></div>
+  <table><tr><th>Market</th><th>Consensus</th><th>Low</th><th>High</th><th>Report date</th></tr>${res?['Spain','Mexico','Brazil','Germany'].map(m=>row(m,1)).join(''):row('Spain',1)+row('Mexico',1)+row('Brazil',0)+row('Germany',0)}</table>
+  <div class="src">Source: FocusEconomics Consensus Forecast · ${res?'sourced and dated':'building…'}</div></div>`;
+ }
+ return `<div class="win ${wt}" style="transform:translate(${x}px,${y}px) scale(${k});${extra}"><div class="bar"><i></i><i></i><i></i><div class="url">🔒 claude.ai/new</div></div>${body}${stage==='ask'?'':'<div class="comp">Reply to Claude…<div class="sd">↑</div></div>'}</div>`;
+}
+/* comparison block: open web vs Consensus (natural 1000x430) */
+function compare(k=1,x=0,y=0){
+ const mut=dark?'rgba(255,255,255,.6)':'#6b7794';
+ const li=(t,ok)=>`<div class="row" style="gap:12px;margin-top:10px;font-size:19px;line-height:1.25"><b style="color:${ok?'#3f9a6b':'#c0504d'};font-size:21px">${ok?'✓':'✕'}</b><span>${t}</span></div>`;
+ return `<div class="abs" style="left:0;top:0;width:1000px;height:410px;transform-origin:0 0;transform:translate(${x}px,${y}px) scale(${k})">
+ <div class="card abs" style="left:0;top:0;width:470px;height:410px;padding:28px"><div class="kick" style="font-size:14px;color:${mut}">Any source on the open web</div>
+  <svg viewBox="0 0 400 90" width="100%" style="margin-top:10px"><line x1="6" x2="394" y1="46" y2="46" stroke="${dark?'rgba(255,255,255,.4)':'#c4cbdc'}" stroke-width="3"/><circle cx="250" cy="30" r="13" fill="${dark?'#aab6d3':'#9aa3b8'}"/><text x="250" y="80" text-anchor="middle" font-size="16" fill="${mut}" font-family="Inter">One voice</text></svg>
+  ${li('One opinion, not a consensus',0)}${li('Author and method unknown',0)}${li('Date unclear. May be outdated',0)}${li('Cannot be traced or checked',0)}</div>
+ <div class="card abs" style="left:500px;top:0;width:500px;height:410px;padding:28px;border:2.5px solid var(--hl)"><div class="kick" style="font-size:14px">The Consensus Forecast</div>
+  <div style="margin-top:8px"><span class="pill" style="font-size:15px"><i></i><b>1,200+</b> expert forecasts, averaged</span></div>
+  <div style="margin-top:6px">${dots(3.1,dark,true,1.3,185)}</div>
+  ${li('One wrong forecast is balanced by many others',1)}${li('Every figure sourced and dated',1)}</div></div>`;
+}
+/* four outputs (natural 1000x300) */
+function outputs(k=1,x=0,y=0){
+ const O=[['FP&A','Update our 2027 budget assumptions.','Spreadsheet'],['Strategy','Brief me on Mexico before Monday’s meeting.','Briefing note'],['Risk','Check our plan against the low case.','Scenario view'],['Leadership','Add a macro outlook slide to the board paper.','Slide']];
+ return `<div class="abs" style="left:0;top:0;width:1000px;height:300px;transform-origin:0 0;transform:translate(${x}px,${y}px) scale(${k});display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px">${O.map(o=>`<div class="card" style="padding:20px 18px"><div class="kick" style="font-size:13px">${o[0]}</div><div style="font-weight:700;font-size:19px;line-height:1.25;margin-top:8px;min-height:72px">“${o[1]}”</div><div style="margin-top:12px;background:var(--soft);border-radius:10px;padding:10px;font-weight:800;font-size:15px;color:var(--hl)">${o[2]}</div><div style="margin-top:12px;font-size:14px;line-height:1.5;color:var(--mut)"><span style="color:#3f9a6b">✓</span> Sourced<br><span style="color:#3f9a6b">✓</span> Dated<br><span style="color:#3f9a6b">✓</span> Rerunnable</div></div>`).join('')}</div>`;
+}
+const pos=(l,t,w,h,inner,st='')=>`<div class="abs" style="left:${l}px;top:${t}px;${w?`width:${w}px;`:''}${h?`height:${h}px;`:''}${st}">${inner}</div>`;
+const wrap=(k,w,h,inner)=>`<div class="abs" style="width:${w*k}px;height:${h*k}px">${inner}</div>`;
+const legal=(s=15,st='')=>`<div class="abs mut" style="font-size:${s}px;${st}">Illustrative · figures are placeholders</div>`;
+const chipsCT=(fs)=>`<div class="row" style="gap:12px;font-size:${fs}px"><span class="pill"><i></i>Works with Claude</span><span class="pill"><i></i>ChatGPT</span></div>`;
+const BASE='FocusEconomics Consensus Forecast';
+const HEAD=`Your AI, now with the forecasts of <em>1,200+ economists.</em>`;
+const SUBL='Budgets, briefings, scenarios and reports all start with a forecast. Now your AI can use the Consensus Forecast: the average of 1,200+ expert forecasts.';
+
+const L={
+/* 1920x1080 master */
+master:{w:1920,h:1080,html:()=>
+ pos(120,110,800,0,mark(52))+pos(120,240,740,0,`<h1 style="font-size:70px">${HEAD}</h1>`)+
+ pos(120,570,700,0,`<div class="sub" style="font-size:30px">${SUBL}</div>`)+
+ pos(120,810,700,0,chipsCT(24))+pos(120,930,0,0,logo(46))+
+ pos(930,90,1000,900,win('result',.9,0,0))+legal(16,'right:60px;bottom:30px')},
+/* 1200x1200 linkedin */
+linkedin:{w:1200,h:1200,html:()=>
+ pos(70,60,500,0,mark(36))+pos(1200-70-270,62,270,0,logo(30),'display:flex;justify-content:flex-end')+
+ pos(70,150,1060,0,`<h1 style="font-size:70px">${HEAD}</h1>`)+
+ pos(70,410,1060,0,`<div class="sub" style="font-size:27px">The Consensus Forecast is the average of 1,200+ expert forecasts. Budgets, briefings, scenarios and reports can all start from it.</div>`)+
+ pos(70,560,1060,0,compare(1.06))+pos(70,1050,1000,0,chipsCT(22))+legal(14,'right:70px;bottom:46px')},
+/* hero desktop 1920x800 */
+herod:{w:1920,h:800,html:()=>
+ pos(110,100,700,0,mark(40))+pos(110,190,830,0,`<h1 style="font-size:66px">${HEAD}</h1>`)+
+ pos(110,470,760,0,`<div class="sub" style="font-size:26px">${SUBL}</div>`)+
+ pos(110,650,700,0,`<span class="btn" style="font-size:24px">Book a demo →</span>`)+pos(430,664,0,0,chipsCT(20))+
+ pos(1000,50,1000,900,win('result',.8,0,0))},
+/* hero mobile 768x1024 */
+heroh:{w:768,h:1024,html:()=>
+ pos(48,48,300,0,mark(30))+pos(768-48-210,50,210,0,logo(24),'display:flex;justify-content:flex-end')+
+ pos(48,130,672,0,`<h1 style="font-size:54px">${HEAD}</h1>`)+
+ pos(48,380,672,0,`<div class="sub" style="font-size:23px">The Consensus Forecast is the average of 1,200+ expert forecasts, now available to your AI.</div>`)+
+ pos(48,505,400,0,`<span class="btn" style="font-size:21px">Book a demo →</span>`)+
+ pos(48,610,1000,900,win('result',.67,0,0))},
+};
+/* carousel 1080x1350 */
+const CH=(n,body)=>pos(70,60,400,0,mark(34))+pos(1080-70-250,62,250,0,logo(28),'display:flex;justify-content:flex-end')+body+`<div class="abs mut" style="right:70px;bottom:50px;font-size:20px;font-weight:700">${n} / 6</div>`+legal(15,'left:70px;bottom:52px');
+L.c1={w:1080,h:1350,html:()=>CH(1,pos(70,190,940,0,`<div class="kick" style="font-size:22px">The Consensus Forecast, now in your AI</div><h1 style="font-size:92px;margin-top:20px">Not just any source. <em>The Consensus.</em></h1>`)+pos(70,530,940,0,`<div class="sub" style="font-size:31px">The average of 1,200+ expert forecasts, now available in Claude and ChatGPT.</div>`)+pos(70,680,940,0,dots(7.4,dark,true,1.2,520)))};
+L.c2={w:1080,h:1350,html:()=>CH(2,pos(70,170,940,0,`<div class="kick" style="font-size:20px">Why the Consensus</div><h1 style="font-size:64px;margin-top:16px">One wrong forecast is balanced by <em>many others.</em></h1>`)+pos(70,450,940,0,`<div class="sub" style="font-size:27px">Open-web sources give one opinion. The Consensus is the average of 1,200+ expert forecasts.</div>`)+pos(70,610,1000,0,compare(.94))+pos(70,1090,940,0,`<div class="card" style="padding:28px 34px;background:var(--navy);border-color:var(--navy)"><div style="font-size:36px;font-weight:800;color:#fff;line-height:1.2">The Consensus: the average of <span style="color:#7cc4f0">1,200+ expert forecasts.</span></div></div>`))};
+L.c3={w:1080,h:1350,html:()=>CH(3,pos(70,170,940,0,`<div class="kick" style="font-size:20px">Ask</div><h1 style="font-size:64px;margin-top:16px">Ask for the budget. <em>Get the table.</em></h1>`)+pos(70,400,940,0,`<div class="sub" style="font-size:27px">Describe what you need. The AI pulls the Consensus Forecast and builds it.</div>`)+pos(90,500,0,0,win('build',.9,0,0)))};
+L.c4={w:1080,h:1350,html:()=>CH(4,pos(70,170,940,0,`<div class="kick" style="font-size:20px">What you get</div><h1 style="font-size:60px;margin-top:16px">Outputs built on <em>the average of 1,200+ expert forecasts.</em></h1>`)+`<div class="abs" style="left:70px;top:520px;width:940px;display:grid;grid-template-columns:1fr 1fr;gap:18px">${[['FP&A','Update our 2027 budget assumptions.','Spreadsheet'],['Strategy','Brief me on Mexico before Monday’s meeting.','Briefing note'],['Risk','Check our plan against the low case.','Scenario view'],['Leadership','Add a macro outlook slide to the board paper.','Slide']].map(o=>`<div class="card" style="padding:26px"><div class="kick" style="font-size:16px">${o[0]}</div><div style="font-weight:700;font-size:25px;line-height:1.25;margin-top:10px;min-height:96px">“${o[1]}”</div><div style="margin-top:14px;background:var(--soft);border-radius:12px;padding:12px 14px;font-weight:800;font-size:19px;color:var(--hl)">${o[2]}</div><div style="margin-top:14px;font-size:18px;color:var(--mut)"><span style="color:#3f9a6b">✓</span> Sourced &nbsp;<span style="color:#3f9a6b">✓</span> Dated &nbsp;<span style="color:#3f9a6b">✓</span> Rerunnable</div></div>`).join('')}</div>`)};
+L.c5={w:1080,h:1350,html:()=>CH(5,pos(70,170,940,0,`<div class="kick" style="font-size:20px">Rerun</div><h1 style="font-size:64px;margin-top:16px">New survey? <em>Rerun in one click.</em></h1>`)+pos(70,400,940,0,`<div class="sub" style="font-size:27px">The same template, updated with the latest Consensus. Every output stays sourced and dated.</div>`)+
+ pos(70,560,940,0,`<div class="card" style="padding:26px 30px;border:2.5px solid var(--orange)"><div class="row" style="gap:16px"><div style="width:50px;height:50px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800">!</div><div style="flex:1"><b style="font-size:25px">New FocusEconomics survey published</b><div class="mut" style="font-size:19px;margin-top:4px">Report date: ${PH('[Mon YYYY]')}</div></div><span class="btn" style="font-size:20px">Rerun template</span></div></div>
+ <div class="kick" style="font-size:17px;margin:34px 0 14px">The same Consensus, updated everywhere</div>${['Market-briefing agent','Planning dashboard','Scenario note'].map(t=>`<div class="card row" style="padding:20px 26px;margin-bottom:14px;gap:16px"><b style="font-size:24px;flex:1">${t}</b><span class="mut" style="font-size:18px">Updated · ${PH('[Mon YYYY]')}</span><span style="color:#3f9a6b;font-size:26px;font-weight:800">✓</span></div>`).join('')}`))};
+L.c6={w:1080,h:1350,html:()=>CH(6,pos(70,230,940,0,`<h1 style="font-size:100px">Sourced.<br>Dated.<br><em>Rerunnable.</em></h1>`)+pos(70,720,940,0,`<div class="sub" style="font-size:31px">The average of 1,200+ expert forecasts, behind every budget, briefing and report.</div>`)+pos(70,900,0,0,chipsCT(24))+pos(70,1010,0,0,`<span class="btn" style="font-size:28px">Book a demo →</span>`))};
+/* ad / email / sales */
+L.ad={w:1200,h:627,html:()=>pos(60,50,300,0,mark(28))+pos(60,120,560,0,`<h1 style="font-size:50px">Not just any source. <em>The Consensus.</em></h1>`)+pos(60,330,540,0,`<div class="sub" style="font-size:21px">The average of 1,200+ expert forecasts, now in Claude and ChatGPT.</div>`)+pos(60,450,0,0,`<span class="btn" style="font-size:20px">Book a demo →</span>`)+pos(60,540,0,0,logo(26))+pos(650,60,0,0,compare(.52,0,0))+pos(650,300,0,0,win('result',.42,0,0),'')};
+L.ad.html=()=>pos(60,50,300,0,mark(28))+pos(60,120,540,0,`<h1 style="font-size:52px">Not just any source. <em>The Consensus.</em></h1>`)+pos(60,350,520,0,`<div class="sub" style="font-size:22px">The average of 1,200+ expert forecasts, now in Claude and ChatGPT.</div>`)+pos(60,455,0,0,`<span class="btn" style="font-size:20px">Book a demo →</span>`)+pos(60,545,0,0,logo(26))+pos(650,40,520,0,`<div class="card" style="padding:18px 20px;border:2.5px solid var(--hl)"><div class="kick" style="font-size:11px">The Consensus Forecast</div><div style="margin-top:4px">${dots(3.3,dark,true,1.3,150)}</div><div class="row" style="gap:10px;margin-top:2px;font-size:15px"><span class="pill" style="font-size:13px"><i></i><b>1,200+</b> expert forecasts, averaged</span></div></div>`)+pos(650,330,520,0,outputs(.52));
+L.email={w:1200,h:400,html:()=>pos(50,40,300,0,mark(24))+pos(1200-50-200,42,200,0,logo(24),'display:flex;justify-content:flex-end')+pos(50,100,660,0,`<h1 style="font-size:48px">Your AI, now with the forecasts of <em>1,200+ economists.</em></h1>`)+pos(50,300,600,0,`<span class="btn" style="font-size:18px">Book a demo →</span>`)+pos(760,95,400,0,`<div class="card" style="padding:14px 16px;border:2.5px solid var(--hl)"><div class="kick" style="font-size:11px">The Consensus Forecast</div>${dots(3.2,dark,true,1.3,140)}</div>`)};
+L.sales={w:1240,h:1754,html:()=>pos(90,90,400,0,mark(40))+pos(1240-90-300,92,300,0,logo(34),'display:flex;justify-content:flex-end')+pos(90,230,1060,0,`<div class="kick" style="font-size:22px">The Consensus Forecast, now in your AI</div><h1 style="font-size:88px;margin-top:18px">Not just any source. <em>The Consensus.</em></h1>`)+pos(90,610,1060,0,`<div class="sub" style="font-size:32px">The average of 1,200+ expert forecasts, available in Claude and ChatGPT. Budgets, briefings, scenarios and reports start from a source you can trace.</div>`)+pos(90,840,1060,0,compare(1.06))+pos(90,1290,1060,0,outputs(1.06,0,0))+pos(90,1630,0,0,`<span class="btn" style="font-size:24px">Book a demo →</span>`)+legal(15,'right:90px;bottom:34px')};
+/* teaser 1080x1080 */
+const TT=(t)=>pos(70,60,400,0,mark(34))+pos(1080-70-250,62,250,0,logo(28),'display:flex;justify-content:flex-end')+legal(15,'left:70px;bottom:40px')+pos(70,150,940,0,`<div class="kick" style="font-size:20px">${t}</div>`);
+L.t1={w:1080,h:1080,html:()=>TT('1 · The task')+pos(70,200,940,0,`<h1 style="font-size:68px">Ask for the budget.</h1>`)+pos(170,330,0,0,win('ask',.74,0,0))};
+L.t2={w:1080,h:1080,html:()=>TT('2 · The source')+pos(70,200,940,0,`<h1 style="font-size:60px">Not just any source. <em>The Consensus.</em></h1>`)+pos(70,440,0,0,compare(.94))+pos(70,900,940,0,`<div class="sub" style="font-size:26px">The average of 1,200+ expert forecasts.</div>`)};
+L.t3={w:1080,h:1080,html:()=>TT('3 · The build')+pos(70,200,940,0,`<h1 style="font-size:60px">The AI pulls the Consensus and builds.</h1>`)+pos(170,330,0,0,win('build',.74,0,0))};
+L.t4={w:1080,h:1080,html:()=>TT('4 · The result')+pos(70,200,940,0,`<h1 style="font-size:60px">Outputs that are <em>sourced and dated.</em></h1>`)+pos(170,330,0,0,win('result',.74,0,0))};
+L.t5={w:1080,h:1080,html:()=>pos(70,60,400,0,mark(34))+pos(70,250,940,0,`<h1 style="font-size:104px">Sourced.<br>Dated.<br><em>Rerunnable.</em></h1>`)+pos(70,720,940,0,`<div class="sub" style="font-size:30px">The average of 1,200+ expert forecasts, behind every budget, briefing and report.</div>`)+pos(70,850,0,0,`<span class="btn" style="font-size:26px">Book a demo →</span>`)+pos(70,970,0,0,logo(36))};
+const cfg=L[F];
+cv.style.width=cfg.w+'px';cv.style.height=cfg.h+'px';
+document.body.style.width=cfg.w+'px';document.body.style.height=cfg.h+'px';
+cv.innerHTML=cfg.html();
+</script></body></html>
